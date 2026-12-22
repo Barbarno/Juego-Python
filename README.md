@@ -5,7 +5,8 @@ como Balatro. El arte, las animaciones y la música son propios y se generan por
 
 ## Cómo ejecutarlo
 
-Necesitas Python 3.10 o superior.
+Necesitas Python 3.10 o superior. En Windows basta con hacer doble clic en `jugar.bat`.
+A mano:
 
 ```bash
 pip install -r requirements.txt
