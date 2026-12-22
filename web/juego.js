@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const azar = (a, b) => a + Math.random() * (b - a);
-const espera = ms => new Promise(r => setTimeout(r, ms));
+const espera = ms => new Promise(r => setTimeout(r, datos.rapido ? ms * .4 : ms));
 const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const igual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
@@ -43,7 +43,7 @@ function sprite(clave, escala = 5) {
 }
 
 /* ---------- guardado ---------- */
-let datos = { hechas: [], record: 0, sonido: true };
+let datos = { hechas: [], record: 0, sonido: true, musica: true, efectos: true, crt: true, vibra: true, rapido: false, sabidas: [], falladas: [], partida: null, tutorial: false };
 try { Object.assign(datos, JSON.parse(localStorage.getItem("pyker") || "{}")); } catch (e) { /* sin almacenamiento */ }
 const guardar = () => { try { localStorage.setItem("pyker", JSON.stringify(datos)); } catch (e) { /* igual se juega */ } };
 
@@ -66,14 +66,14 @@ function nota(midi, cuando, dur, tipo = "square", vol = .08) {
 const FX = { carta: [[84], 0, .07, "triangle", .2], quitar: [[72], 0, .07, "triangle", .16], boton: [[67, 74], .04, .08], ficha: [[88, 95], .03, .12, "sine", .18],
   multi: [[76, 83, 88], .035, .12], bien: [[72, 76, 79, 84], .07, .3, "triangle", .2], mal: [[55, 51, 46], .11, .3, "sawtooth"], moneda: [[83, 88], .07, .2],
   ganar: [[72, 72, 72, 76, 79, 76, 79, 84], .11, .3] };
-function suena(n) {
-  if (!audio || !datos.sonido) return;
+function suena(n, tono) {
+  if (!audio || !datos.sonido || !datos.efectos) return;
   const [notas, paso, dur, tipo, vol] = FX[n];
-  notas.forEach((m, i) => nota(m, audio.currentTime + i * paso, dur, tipo, vol));
+  notas.forEach((m, i) => nota(m + (tono || 0), audio.currentTime + i * paso, dur, tipo, vol));
 }
 const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 65]];
 function musica() {
-  if (!audio || audio.state !== "running") return;
+  if (!audio || audio.state !== "running" || !datos.musica) return;
   if (proximo < audio.currentTime) proximo = audio.currentTime + .05;
   while (proximo < audio.currentTime + .3) {
     const a = ACORDES[(pulso >> 3) % 4], i = pulso % 8;
@@ -91,6 +91,7 @@ function ajustar() {
   document.body.classList.toggle("vertical", v);
   K = Math.min(innerWidth / (v ? 720 : 1280), innerHeight / (v ? 1280 : 720));
   $("#mesa").style.setProperty("--k", K);
+  document.documentElement.style.setProperty("--zm", Math.min(1, innerWidth / 940 > innerHeight / 740 ? innerHeight / 740 : Math.max(innerWidth / 940, Math.min(innerWidth / 620, innerHeight / 960))));
   chispas.width = innerWidth; chispas.height = innerHeight;
 }
 const chispas = $("#chispas"), gc = chispas.getContext("2d");
@@ -111,7 +112,7 @@ function flotante(el, txt, color, tam = 40, dy = -50) {
   f.style.cssText = `left:${(r.x + r.width / 2 - m.x) / K}px;top:${(r.y + r.height / 2 - m.y) / K + dy}px;color:${color};font-size:${tam}px`;
   $("#temblor").append(f); setTimeout(() => f.remove(), 1150);
 }
-function temblar() { const t = $("#temblor"); t.classList.remove("tiembla"); void t.offsetWidth; t.classList.add("tiembla"); }
+function temblar() { if (!datos.vibra) return; const t = $("#temblor"); t.classList.remove("tiembla"); void t.offsetWidth; t.classList.add("tiembla"); }
 
 const PALETAS = { menu: ["#34183f", "#962e5c", "#28648c"], tienda: ["#321c1e", "#924c28", "#60283e"], 0: ["#123434", "#206a56", "#144656"], 1: ["#1c224e", "#34569a", "#462e7a"],
   2: ["#2e1846", "#70388e", "#32286e"], 3: ["#3c2218", "#965c2c", "#603228"], 4: ["#0e2844", "#1e7088", "#184070"], 5: ["#421630", "#9c3460", "#5c265a"],
@@ -146,6 +147,13 @@ function cuadro(ms) {
     gl.uniform1f(uT, quieto ? 4 : ms / 1000); gl.uniform3fv(uC, colorActual.flat()); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   gc.clearRect(0, 0, chispas.width, chispas.height);
+  if (!quieto) {
+    gc.font = `${Math.round(30 * K)}px pix, monospace`; gc.fillStyle = "rgba(255,255,255,.09)";
+    ["if", "()", "[ ]", "for", ":", "==", "def", "while", "#", "print", '" "', "+"].forEach((s, i) => {
+      const y = innerHeight - ((ms / (38 + i * 5) + i * 137) % (innerHeight + 80)) + 40;
+      gc.fillText(s, (i * .0837 + .03) * innerWidth + Math.sin(ms / 1700 + i) * 18, y);
+    });
+  }
   particulas = particulas.filter(p => (p.vida -= dt) > 0 && p.y < innerHeight + 20);
   for (const p of particulas) {
     p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * K * dt;
@@ -181,6 +189,12 @@ function validas(q) {
   return lista;
 }
 
+function repartoDe(q) {
+  const sol = q.solucion, cartas = [...sol, ...q.trampas.slice(0, Math.max(0, 8 - sol.length))];
+  for (let i = 0; i < 20; i++) { barajar(cartas); if (!igual(cartas.slice(0, sol.length), sol)) break; }
+  return cartas;
+}
+
 class Partida {
   constructor(mesa) {
     Object.assign(this, { mesa, ciega: 0, monedas: 4, comodines: [], crece: 0, aciertos: 0, fallos: 0, mejor: 0, mazos: {}, q: null });
@@ -197,17 +211,22 @@ class Partida {
     this.nueva();
   }
   nueva() {
+    if (this.estudio) { this.q = this.cola.shift(); this.mano = repartoDe(this.q); return; }
     let mazo = this.mazos[this.mesa];
     if (!mazo || !mazo.length) {
       mazo = this.mazos[this.mesa] = barajar([...MESAS[this.mesa].preguntas]);
       if (mazo.length > 1 && mazo[mazo.length - 1] === this.q) mazo.unshift(mazo.pop());
     }
     this.q = mazo.pop();
-    const sol = this.q.solucion, cartas = [...sol, ...this.q.trampas.slice(0, Math.max(0, 8 - sol.length))];
-    for (let i = 0; i < 20; i++) { barajar(cartas); if (!igual(cartas.slice(0, sol.length), sol)) break; }
-    this.mano = cartas;
+    this.mano = repartoDe(this.q);
   }
   jugar(jugada) {
+    anotar(this.q, validas(this.q).some(v => igual(v, jugada)));
+    if (this.estudio) {
+      const ok = validas(this.q).some(v => igual(v, jugada));
+      if (ok) this.aciertos++; else this.fallos++;
+      return { ok, estudio: true };
+    }
     if (!validas(this.q).some(v => igual(v, jugada))) {
       this.fallos++; this.racha = 0;
       if (this.escudo) { this.escudo = false; return { ok: false, escudo: true }; }
@@ -276,7 +295,7 @@ function carta(v, i, larga, extra = "") {
     const sangria = v.length - v.trimStart().length;
     return `<button class="carta larga ${extra}" data-c="${i}" style="--i:${i};--palo:${color}"><span class="cara"><span><span class="cm">${"·".repeat(sangria)}</span>${colorear(v.trimStart())}</span></span></button>`;
   }
-  const largo = v.length, tam = largo <= 3 ? 52 : largo <= 5 ? 40 : largo <= 8 ? 32 : 25;
+  const largo = v.length, tam = largo <= 3 ? 52 : largo <= 5 ? 40 : largo <= 7 ? 32 : 26;
   return `<button class="carta alta ${extra}" data-c="${i}" style="--i:${i};--palo:${color}"><span class="cara" data-s="${s}"><i>${s}</i><b style="font-size:${tam}px">${esc(v)}</b><i>${s}</i></span></button>`;
 }
 function comodin(k, i, accion = "info") {
@@ -290,14 +309,21 @@ function menu() {
     const izq = i < 5, k = i % 5, x = (izq ? 30 : 1130) + (izq ? 1 : -1) * (k % 2 * 120 + k * 8);
     return `<div class="adorno flota" style="left:${x}px;top:${30 + k * 130}px;animation-delay:${-i * .4}s">${carta(v, i, false)}</div>`;
   }).join("");
+  const guardada = datos.partida;
   mostrar("menu", `${adornos}<div class="centro menu">
     <h1 class="logo" aria-label="Pyker">${[..."PYKER"].map((l, i) => `<span style="--i:${i}">${l}</span>`).join("")}</h1>
-    <p class="rosa" style="font-size:36px">aprende Python jugando cartas</p>
-    <div class="flota">${sprite("pipa", 5)}</div>
-    ${boton("mesas", "JUGAR", "var(--rojo)", 'style="font-size:48px"')}
-    ${boton("apuntes", "APUNTES")}
-    ${boton("ayuda", "CÓMO JUGAR", "var(--verde)")}
-    ${boton("sonido", `SONIDO: ${datos.sonido ? "SÍ" : "NO"}`, "var(--morado)")}
+    <p class="rosa" style="font-size:34px">aprende Python jugando cartas</p>
+    <div class="flota">${sprite("pipa", 4)}</div>
+    <div class="menu-botones">
+      ${guardada ? boton("continuar", `CONTINUAR · mesa ${guardada.mesa + 1}`, "var(--naranja)", 'class="ancho"') : ""}
+      ${boton("mesas", guardada ? "PARTIDA NUEVA" : "JUGAR", "var(--rojo)", 'class="ancho grande-b"')}
+      ${boton("estudiar", "ESTUDIAR", "var(--verde)")}
+      ${boton("fallos", `MIS FALLOS (${datos.falladas.length})`, "var(--morado)", datos.falladas.length ? "" : "disabled")}
+      ${boton("apuntes", "APUNTES")}
+      ${boton("ayuda", "CÓMO JUGAR")}
+      ${boton("ajustes", "AJUSTES", "var(--borde)", 'class="ancho"')}
+    </div>
+    <p class="gris" style="font-size:22px">Aprendidas ${sabidas()} de ${total()} preguntas · Récord ${datos.record}</p>
   </div>`);
 }
 function ayuda() {
@@ -316,13 +342,15 @@ function apuntes(m = 0, volver = volverDeApuntes) {
     <div class="panel hoja">${APUNTES[m].map(([t, c]) => `<section><h3>${esc(t)}</h3><pre>${c.split("\n").map(colorear).join("\n")}</pre></section>`).join("")}</div>
     <div class="fila">${boton("volver", "VOLVER", "var(--rojo)")}</div>`);
 }
-function mesas() {
-  mostrar("mesas", `<div class="centro"><h2>ELIGE TU MESA</h2><div class="mesas">${MESAS.map((m, i) => `
-    <button class="panel tema" data-a="elegir" data-n="${i}"><span class="gris">Mesa ${i + 1}</span>${datos.hechas.includes(i) ? '<span class="hecha">★</span>' : ""}
-    <span class="flota" style="animation-delay:${-i * .3}s">${sprite("jefe" + i, 6)}</span><span class="nombre">${m.nombre}</span></button>`).join("")}</div>
+function mesas(estudio = false) {
+  mostrar("mesas", `<div class="centro"><h2>${estudio ? "¿QUÉ QUIERES ESTUDIAR?" : "ELIGE TU MESA"}</h2><div class="mesas">${MESAS.map((m, i) => `
+    <button class="panel tema" data-a="${estudio ? "estudiarMesa" : "elegir"}" data-n="${i}"><span class="gris">Mesa ${i + 1}</span>${datos.hechas.includes(i) ? '<span class="hecha">★</span>' : ""}
+    <span class="flota" style="animation-delay:${-i * .3}s">${sprite("jefe" + i, 6)}</span><span class="nombre">${m.nombre}</span>
+    <span class="avance"><i style="width:${sabidas(i) / m.preguntas.length * 100}%"></i><b>${sabidas(i)}/${m.preguntas.length} aprendidas</b></span></button>`).join("")}</div>
     ${boton("menu", "VOLVER", "var(--morado)")}</div>`);
 }
 function ciegas() {
+  salvar("ciegas");
   mostrar("ciegas", `<div class="centro"><h2>Mesa ${P.mesa + 1}: ${MESAS[P.mesa].nombre}</h2><p class="oro tit" style="font-size:44px"><span class="moneda"></span>${P.monedas}</p>
     <div class="fila ciegas">${[0, 1, 2].map(i => `<div class="panel ciega ${i === P.ciega ? "actual" : ""}" style="--c:${COLOR_CIEGA[i]}">
       <div class="placa">${CIEGAS[i]}</div>
@@ -337,28 +365,33 @@ function ciegas() {
 let J = null;
 function empezarCiega() {
   P.empezar();
+  montarJuego();
+  J.puntos = 0; repartir();
+  const j = P.jefe;
+  anunciar(j ? j.nombre : CIEGAS[P.ciega], j ? j.regla : `Consigue ${P.objetivo()} puntos`, j ? "jefe" + P.mesa : "pipa", j ? "var(--rojo)" : COLOR_CIEGA[P.ciega]);
+}
+function montarJuego() {
   const j = P.jefe, col = COLOR_CIEGA[P.ciega];
-  mostrar("juego", `<div class="partida">
+  mostrar("juego", `<div class="partida ${P.estudio ? "estudio" : ""}">
     <aside class="lado">
       <div class="panel objetivo" style="--c:${col}"><div class="placa" style="font-size:29px">${j ? j.nombre : CIEGAS[P.ciega]}</div>
         ${j ? sprite("jefe" + P.mesa, 5) : `<div class="ficha-ciega" style="width:76px;height:76px;font-size:44px">${"SL"[P.ciega]}</div>`}
         <div><span class="gris">Consigue</span><div class="grande">${P.objetivo()}</div><span class="${j ? "rosa" : "oro"}">${j ? j.regla : `Premio ${PREMIOS[P.ciega]} monedas`}</span></div></div>
-      <div class="panel marcador"><div>Puntos<strong id="puntos">0</strong></div><div class="barra"><i id="barra"></i></div></div>
-      <div class="panel cuenta"><b class="f" id="fichas">0</b><span class="rojo">x</span><b class="m" id="multi">0</b></div>
+      <div class="panel marcador"><div>Puntos<strong id="puntos">0</strong></div><div class="barra"><i id="barra"></i></div><small id="faltan"></small></div>
+      <div class="panel cuenta"><b class="f" id="fichas">0</b><span class="rojo">x</span><b class="m" id="multi">0</b><small>fichas x multi</small></div>
       <div class="datos"><div class="panel">Manos<b id="manos" style="color:var(--azul)"></b></div><div class="panel">Descartes<b id="descartes" class="rojo"></b></div><div class="panel">Racha<b id="racha" class="verde"></b></div></div>
       <div class="panel pie-lado"><span class="oro"><span class="moneda"></span><span id="monedas"></span></span><span>${P.mesa + 1}-${P.ciega + 1}</span></div>
       <div class="pipa" id="pipa"><div class="bocadillo" id="frase"></div>${sprite("pipa", 5)}</div>
     </aside>
     <section class="zona">
       <div class="comodines">${[0, 1, 2, 3, 4].map(i => P.comodines[i] ? comodin(P.comodines[i], i) : '<div class="hueco"></div>').join("")}
-        <div class="ayuda"><b>Comodines ${P.comodines.length}/5</b>${boton("salir", "SALIR", "var(--morado)", 'style="font-size:26px;min-height:40px"')}</div></div>
-      <div class="panel editor"><header><i></i><i></i><i></i><span id="enunciado"></span></header><div class="codigo" id="codigo"></div><footer id="pie"></footer></div>
+        <div class="ayuda"><b>Comodines ${P.comodines.length}/5</b>${boton("pausa", "PAUSA", "var(--morado)", 'style="font-size:30px;min-height:40px"')}</div></div>
+      <div class="panel editor"><header><i></i><i></i><i></i><span id="enunciado"></span><span id="guia"></span></header><div class="codigo" id="codigo"></div><footer id="pie"></footer></div>
       <div id="abajo"></div>
       <div class="botones" id="botones"></div>
     </section>
     <div class="panel reloj" id="reloj" hidden></div></div>`, P.mesa);
-  J = { puntos: 0, frase: "¡Tú puedes! Lee con calma." };
-  repartir();
+  J = { puntos: P.puntos || 0, frase: "¡Tú puedes! Lee con calma." };
 }
 function decir(frase, animo = "") { J.frase = frase; $("#frase").textContent = frase; $("#pipa").className = "pipa " + animo; }
 function marcadores() {
@@ -383,24 +416,25 @@ function repartir() {
   $("#reloj").hidden = !J.reloj; $("#reloj").textContent = J.reloj;
   poner("fichas", 0); poner("multi", 0); marcadores(); decir(J.frase);
   actualizarCartas(); pintarCodigo();
+  if (!P.estudio) { ponerPuntos(); salvar("juego"); }
   suena("carta");
 }
 function pintarCodigo() {
   const q = P.q, caja = $("#codigo"), puestas = J.elegidas.map(i => P.mano[i]);
   if (q.tipo === "teoria") {
     caja.style.setProperty("--tam", "28px");
-    caja.innerHTML = `<p class="pregunta">${esc(q.enunciado)}<br><br>${puestas.length ? `<span class="puesto">${esc(puestas[0])}</span>` : '<span class="hueco-c"></span>'}</p>`;
+    caja.innerHTML = `<p class="pregunta">${esc(q.enunciado)}<br><br>${puestas.length ? `<span class="puesto" data-q="0">${esc(puestas[0])}</span>` : '<span class="hueco-c"></span>'}</p>`;
     caja.style.display = "flex"; return;
   }
   caja.style.display = "";
   let lineas;
   if (q.tipo === "ordena") {
-    lineas = q.solucion.map((_, i) => i < puestas.length ? colorear(puestas[i]) : '<span class="hueco-c"></span>');
+    lineas = q.solucion.map((_, i) => i < puestas.length ? `<span class="linea-puesta" data-q="${i}" title="Toca para quitar">${colorear(puestas[i])}</span>` : `<span class="hueco-c ${i === puestas.length ? "siguiente" : ""}"></span>`);
   } else {
     let n = 0;
     lineas = q.codigo.split("\n").map(l => l.split("___").map(colorear).reduce((a, b) => {
-      const v = puestas[n++];
-      return a + (v === undefined ? '<span class="hueco-c"></span>' : `<span class="puesto">${colorear(v)}</span>`) + b;
+      const k = n++, v = puestas[k];
+      return a + (v === undefined ? `<span class="hueco-c ${k === puestas.length ? "siguiente" : ""}"></span>` : `<span class="puesto" data-q="${k}" title="Toca para quitar">${colorear(v)}</span>`) + b;
     }));
   }
   caja.style.setProperty("--tam", lineas.length > 8 ? "21px" : lineas.length > 6 ? "24px" : lineas.length > 4 ? "30px" : "36px");
@@ -418,12 +452,16 @@ function actualizarCartas() {
     m.textContent = n + 1;
   });
   if (J.estado === "elegir") {
+    guiar();
     const hay = J.elegidas.length > 0;
-    $("#botones").innerHTML = boton("jugar", "JUGAR", "var(--azul)", hay ? "" : "disabled") + boton("borrar", "BORRAR", "var(--morado)", hay ? "" : "disabled")
-      + boton("descartar", "DESCARTAR", "var(--rojo)", P.descartes > 0 ? "" : "disabled") + boton("pista", "PISTA $1", "var(--naranja)", puedePista() ? "" : "disabled");
+    const lleno = J.elegidas.length === P.q.solucion.length;
+    $("#botones").innerHTML = boton("jugar", P.estudio ? "COMPROBAR" : "JUGAR", "var(--azul)", (hay ? "" : "disabled") + (lleno ? ' class="listo"' : ""))
+      + boton("borrar", "BORRAR", "var(--morado)", hay ? "" : "disabled")
+      + (P.estudio ? boton("pista", "PISTA", "var(--naranja)", puedePista() ? "" : "disabled") + boton("saltar", "SALTAR", "var(--rojo)")
+        : boton("descartar", "CAMBIAR RETO", "var(--rojo)", P.descartes > 0 ? "" : "disabled") + boton("pista", "PISTA $1", "var(--naranja)", puedePista() ? "" : "disabled"));
   }
 }
-const puedePista = () => P.monedas >= 1 && !(P.jefe && P.jefe.sinPista) && J.pista === null;
+const puedePista = () => J.pista === null && (P.estudio || (P.monedas >= 1 && !(P.jefe && P.jefe.sinPista)));
 function pulsar(i) {
   if (J.estado !== "elegir" || i >= P.mano.length) return;
   const n = J.elegidas.indexOf(i), tope = P.q.solucion.length;
@@ -437,7 +475,7 @@ function pedirPista() {
   if (J.estado !== "elegir" || !puedePista()) return;
   const sol = P.q.solucion; let n = 0;
   while (n < J.elegidas.length && P.mano[J.elegidas[n]] === sol[n]) n++;
-  J.elegidas.length = n; P.monedas--;
+  J.elegidas.length = n; if (!P.estudio) P.monedas--;
   J.pista = P.mano.findIndex((v, i) => v === sol[n] && !J.elegidas.includes(i));
   decir("Psst... mira la carta que brilla."); marcadores(); pintarCodigo(); actualizarCartas();
 }
@@ -446,7 +484,17 @@ async function jugar(porTiempo = false) {
   J.estado = "animando"; J.pista = null;
   const mio = turno, sigue = () => turno === mio;
   const res = P.jugar(porTiempo ? [] : J.elegidas.map(i => P.mano[i]));
-  J.res = res; actualizarCartas(); $("#botones").innerHTML = ""; marcadores();
+  res.jugada = J.elegidas.map(i => P.mano[i]);
+  J.res = res; actualizarCartas(); $("#botones").innerHTML = ""; marcadores(); $("#guia").textContent = "";
+  J.elegidas.forEach(i => $(`[data-c="${i}"]`)?.classList.add(res.ok ? "bien" : "mal"));
+  if (!P.estudio) salvar("juego", true);
+  if (res.estudio) {
+    suena(res.ok ? "bien" : "mal"); flotante($("#codigo"), res.ok ? "¡Bien!" : "¡Casi!", res.ok ? "var(--verde)" : "var(--rojo)", 100, 0);
+    if (res.ok) J.elegidas.forEach(i => estallido($(`[data-c="${i}"]`), "#4ec484", 18, 220)); else temblar();
+    decir(res.ok ? "¡Genial! Mira cómo funciona." : "Mira el paso a paso, ya verás.", res.ok ? "feliz" : "triste");
+    await espera(600); if (sigue()) repaso();
+    return;
+  }
   if (!res.ok) {
     await espera(250); if (!sigue()) return;
     temblar(); suena("mal"); flotante($("#codigo"), res.escudo ? "¡ESCUDO!" : porTiempo ? "¡Tiempo!" : "¡Casi!", "var(--rojo)", 100, 0);
@@ -459,7 +507,7 @@ async function jugar(porTiempo = false) {
     await espera(230); if (!sigue()) return;
     const e = $(`[data-c="${J.elegidas[n]}"]`);
     e.classList.remove("golpe"); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; e.classList.add("golpe");
-    poner("fichas", Math.round(porCarta * (n + 1)), true); suena("ficha"); estallido(e, "#2e94f0", 12, 160); flotante(e, `+${Math.round(porCarta)}`, "var(--azul)");
+    poner("fichas", Math.round(porCarta * (n + 1)), true); suena("ficha", n * 2); estallido(e, "#2e94f0", 12, 160); flotante(e, `+${Math.round(porCarta)}`, "var(--azul)");
   }
   await espera(300); if (!sigue()) return;
   poner("multi", res.base.m, true); suena("multi"); estallido($("#multi"), "#f05254", 16, 170);
@@ -474,8 +522,10 @@ async function jugar(porTiempo = false) {
   suena("bien"); flotante($("#puntos"), `+${res.puntos}`, "var(--oro)", 76, 40); estallido($("#puntos"), "#ffc442", 40, 300); temblar();
   contar($("#puntos"), J.puntos, P.puntos); J.puntos = P.puntos;
   $("#barra").style.width = Math.min(100, P.puntos / P.objetivo() * 100) + "%";
-  if (P.superada) $("#barra").style.background = "var(--verde)";
-  decir("¡Siii! ¡Eso es!", "feliz");
+  ponerPuntos(true);
+  decir(["¡Siii! ¡Eso es!", "¡Qué máquina!", "¡Bien leído!", "¡Toma ya!"][P.aciertos % 4], "feliz");
+  if (P.racha >= 3) { await espera(200); if (!sigue()) return; flotante($("#codigo"), `¡RACHA x${P.racha}!`, "var(--rosa)", 90, 0); suena("ganar"); }
+  if (P.superada) { confeti(); anunciar("¡CIEGA SUPERADA!", `${P.puntos} puntos`, "pipa", "var(--verde)"); }
   await espera(500); if (sigue()) repaso();
 }
 function contar(el, de, a) {
@@ -484,27 +534,24 @@ function contar(el, de, a) {
 }
 function repaso() {
   const res = J.res, q = P.q;
-  J.estado = "revisar"; J.frase = $("#frase").textContent;
-  const titulo = res.ok ? `¡Correcto!  ${res.f} x ${res.m} = ${res.puntos}` : res.escudo ? "Tu escudo te salvó la mano" : "La respuesta correcta era:";
-  const sol = res.ok ? "" : `<pre>${q.solucion.map(colorear).join(q.tipo === "ordena" ? "\n" : "   ")}</pre>`;
-  $("#abajo").innerHTML = `<div class="panel repaso" style="--c:var(${res.ok ? "--verde" : "--rojo"})"><h3>${titulo}</h3>${sol}<p>${esc(q.explica)}</p></div>`;
+  J.estado = "revisar";
+  const titulo = res.ok ? (res.estudio ? "¡Correcto!" : `¡Correcto!  ${res.f} fichas x ${res.m} = ${res.puntos}`) : res.escudo ? "Tu escudo te salvó la mano" : "Esta vez no";
+  const lista = (t, l, marca) => `<div><h4>${t}</h4>${l.length ? l.map((v, i) => `<pre class="${marca ? (v === q.solucion[i] ? "si" : "no") : "si"}">${marca ? (v === q.solucion[i] ? "✓" : "✗") : q.tipo === "ordena" ? i + 1 : "✓"} ${colorear(v)}</pre>`).join("") : '<pre class="no">(sin respuesta)</pre>'}</div>`;
+  const cuerpo = res.ok ? "" : `<div class="comparar">${lista("Tu respuesta", res.jugada, true)}${lista("La correcta", q.solucion, false)}</div>`;
+  $("#abajo").innerHTML = `<div class="panel repaso" style="--c:var(${res.ok ? "--verde" : "--rojo"})"><h3>${titulo}</h3><p>${esc(q.explica)}</p>${cuerpo}</div>`;
   $("#reloj").hidden = true;
-  const [t, c] = P.superada ? ["COBRAR", "var(--oro)"] : P.derrota ? ["VER FINAL", "var(--rojo)"] : ["SIGUIENTE", "var(--verde)"];
-  $("#botones").innerHTML = boton("seguir", t, c, 'style="min-width:230px"');
+  const [t, c] = P.estudio ? [P.cola.length ? "SIGUIENTE" : "TERMINAR", "var(--verde)"] : P.superada ? ["COBRAR", "var(--oro)"] : P.derrota ? ["VER FINAL", "var(--rojo)"] : ["SIGUIENTE", "var(--verde)"];
+  $("#botones").innerHTML = (q.traza ? boton("traza", "▶ VER PASO A PASO", "var(--morado)") : "") + boton("seguir", t, c, 'class="listo" style="min-width:230px"');
 }
 function seguir() {
   if (J.estado !== "revisar") return;
+  if (P.estudio) return siguienteEstudio();
   if (P.superada) { suena("ganar"); tienda(P.cobrar()); }
   else if (P.derrota) final(false);
   else { P.nueva(); J.frase = "Siguiente reto. ¡Vamos!"; repartir(); }
 }
-function salir() {
-  if (Date.now() - avisoSalir < 2500) return menu();
-  avisoSalir = Date.now();
-  decir("¿Salir? Pulsa otra vez.", "triste"); flotante($('[data-a="salir"]'), "Pulsa otra vez", "var(--rosa)", 34, 50);
-}
 setInterval(() => {
-  if (vista !== "juego" || J.estado !== "elegir" || !J.reloj) return;
+  if (vista !== "juego" || J.estado !== "elegir" || !J.reloj || hayModal()) return;
   J.reloj--; const r = $("#reloj"); r.textContent = J.reloj; r.classList.toggle("rojo", J.reloj <= 10);
   if (!J.reloj) jugar(true);
 }, 1000);
@@ -513,6 +560,7 @@ setInterval(() => {
 let T = null;
 function tienda(cobro) { T = { cobro, oferta: P.oferta(), cambio: 3 }; pintarTienda(); }
 function pintarTienda() {
+  salvar("tienda");
   mostrar("tienda", `<div class="tienda">
     <div><div class="panel cobro"><h3 class="verde" style="font-size:40px">¡Ciega superada!</h3>${T.cobro.map(([n, v]) => `<p><span class="gris">${n}</span><b>+${v}</b></p>`).join("")}<p>Total<b style="font-size:54px">+${T.cobro.reduce((s, x) => s + x[1], 0)}</b></p></div>
       <div class="flota" style="margin:30px auto;width:max-content">${sprite("pipa", 7)}</div></div>
@@ -533,6 +581,7 @@ function comprar(el) {
 function vender(k) { P.comodines.splice(P.comodines.indexOf(k), 1); P.monedas += Math.max(1, COMODINES[k][2] >> 1); suena("moneda"); pintarTienda(); }
 function siguiente() { if (P.avanzar()) ciegas(); else final(true); }
 function final(victoria) {
+  datos.partida = null;
   datos.record = Math.max(datos.record, P.mejor); guardar();
   const filas = [["Mesa alcanzada", `${P.mesa + 1} - ${MESAS[P.mesa].nombre}`], ["Aciertos", P.aciertos], ["Fallos", P.fallos], ["Mejor mano", P.mejor], ["Récord", datos.record]];
   mostrar("final", `<div class="centro"><h2 style="font-size:104px;color:var(${victoria ? "--oro" : "--rojo"})">${victoria ? "¡HAS GANADO!" : "FIN DE LA PARTIDA"}</h2>
@@ -544,7 +593,7 @@ function final(victoria) {
 
 /* ---------- entrada ---------- */
 const ACCIONES = {
-  menu, mesas, ayuda, jugar: () => jugar(), seguir, salir, siguiente, comprar, pista: pedirPista,
+  menu, mesas: () => mesas(), ayuda, jugar: () => jugar(), seguir, siguiente, comprar, pista: pedirPista,
   apuntes: () => apuntes(0, "menu"), apuntesCiega: () => apuntes(P.mesa, "ciegas"), hoja: e => apuntes(+e.dataset.n),
   volver: () => volverDeApuntes === "ciegas" ? ciegas() : menu(),
   sonido: e => { alternarSonido(); e.textContent = `SONIDO: ${datos.sonido ? "SÍ" : "NO"}`; },
@@ -567,6 +616,9 @@ function globo(el) {
 document.addEventListener("click", ev => {
   despertarAudio();
   const c = ev.target.closest("[data-c]");
+  if (hayModal()) { const m = ev.target.closest("[data-a]"); if (m && !m.disabled) { suena("boton"); ACCIONES[m.dataset.a](m); } return; }
+  const puesta = ev.target.closest("[data-q]");
+  if (puesta && vista === "juego" && J.estado === "elegir") return pulsar(J.elegidas[+puesta.dataset.q]);
   if (c && vista === "juego") return pulsar(+c.dataset.c);
   if (c) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = "golpe .35s"; suena("carta"); return; }
   const b = ev.target.closest("[data-a]");
@@ -589,7 +641,8 @@ document.addEventListener("keydown", ev => {
   despertarAudio();
   const k = ev.key.toLowerCase();
   if (k === "m") return alternarSonido();
-  if (k === "escape") return vista === "juego" ? salir() : vista === "apuntes" ? ACCIONES.volver() : menu();
+  if (hayModal()) return teclaModal(k);
+  if (k === "escape") return vista === "juego" ? pausa() : vista === "apuntes" ? ACCIONES.volver() : menu();
   if (vista === "juego") {
     if (k === "enter" || k === " ") { ev.preventDefault(); if (J.estado === "revisar") seguir(); else jugar(); }
     else if (J.estado !== "elegir") return;
@@ -600,5 +653,3 @@ document.addEventListener("keydown", ev => {
     else if (k === "h") pedirPista();
   }
 });
-addEventListener("resize", ajustar);
-ajustar(); menu(); requestAnimationFrame(cuadro);

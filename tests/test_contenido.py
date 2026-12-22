@@ -124,6 +124,15 @@ class Contenido(unittest.TestCase):
 
 
 class Compilado(unittest.TestCase):
+    def test_paso_a_paso_acaba_en_la_salida_correcta(self):
+        sys.path.insert(0, str(RAIZ))
+        from construir import preguntas_con_trazas
+        for mesa in json.loads(preguntas_con_trazas()):
+            for p in mesa["preguntas"]:
+                if p["tipo"] != "teoria":
+                    with self.subTest(p["enunciado"], codigo=p["codigo"]):
+                        self.assertEqual(" ".join(p["traza"][-1][2].split("\n")).strip(), p["salida"])
+
     def test_index_html_esta_al_dia(self):
         sys.path.insert(0, str(RAIZ))
         from construir import montar

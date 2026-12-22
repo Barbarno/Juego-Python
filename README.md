@@ -17,6 +17,9 @@ No hace falta instalar nada ni tener internet.
 
 Hay 8 mesas: los temas del resumen de clase y una mesa con los 10 ejercicios.
 
+Además: **modo estudio** sin vidas, **repaso de tus fallos**, ejecución **paso a paso** de cada
+respuesta, continuar la partida guardada y ajustes de sonido y efectos.
+
 ## Cambiar el juego
 
 Los fuentes están en `web/` (las preguntas, en `web/preguntas.json`).

@@ -191,12 +191,16 @@ h2{font-size:72px;color:var(--oro);line-height:1}
 .vertical .partida{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
 .vertical .lado{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .vertical .lado .datos,.vertical .lado .pie-lado{align-self:stretch}
-.vertical .pipa,.vertical .ayuda{display:none}
+.vertical .pipa,.vertical .ayuda b{display:none}
+.vertical .ayuda{margin:0}
+.vertical .ayuda button{padding:0 10px}
 .vertical .zona{grid-template-rows:150px minmax(0,1fr) auto auto}
 .vertical .comodines{justify-content:center;gap:12px}
 .vertical .mano{gap:4px;min-height:230px}
 .vertical .mano:not(.largas){flex-wrap:wrap;align-content:flex-end;gap:14px}
-.vertical .mano.largas{grid-template-columns:1fr}
+.vertical .mano.largas{grid-template-columns:1fr;gap:4px}
+.vertical .mano.largas .carta.larga{min-height:28px}
+.vertical .mano.largas .cara{font-size:20px}
 .vertical .botones{flex-wrap:wrap}
 .vertical .reloj{top:8px;right:14px;bottom:auto}
 .vertical .repaso pre{columns:1}
@@ -204,6 +208,100 @@ h2{font-size:72px;color:var(--oro);line-height:1}
 .vertical .hoja{height:1020px;columns:1}
 .vertical .pasos{width:660px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}.flotante{animation:none}}
+
+/* menú con dos columnas */
+.menu{gap:10px}
+.menu .logo{font-size:150px}
+.menu-botones{display:grid;grid-template-columns:262px 262px;gap:14px}
+.menu .menu-botones button{width:auto;font-size:36px;min-height:48px;padding:0 8px}
+.menu .menu-botones .ancho{grid-column:1/-1}
+.menu .menu-botones .grande-b{font-size:48px}
+button.listo:not(:disabled){animation:llama-boton .7s ease-in-out infinite alternate}
+@keyframes llama-boton{to{box-shadow:0 6px 0 var(--tinta),0 0 0 5px var(--oro),0 0 24px var(--oro)}}
+button.grande-b,button[class*=ancho]{position:relative;overflow:hidden}
+button.grande-b::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);translate:-100%;animation:destello 3s infinite}
+@keyframes destello{60%,100%{translate:100%}}
+.avance{width:100%;height:24px;position:relative;background:var(--tinta);border-radius:6px;overflow:hidden;font-family:pix;font-size:19px;line-height:22px;flex:none}
+.avance i{position:absolute;inset:0 auto 0 0;background:var(--verde);opacity:.65}
+.avance b{position:relative;font-weight:400}
+
+/* brillo de cartas y aciertos */
+.carta .cara{background-image:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.9) 48%,rgba(150,220,255,.5) 55%,transparent 66%);background-size:300% 100%;background-position:100% 0}
+.carta:hover .cara{background-position:0 0;transition:background-position .55s,transform .08s}
+.comodin{position:relative;overflow:hidden}
+.comodin::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);translate:-120%;animation:destello 4.5s infinite;animation-delay:calc(var(--i)*.4s);pointer-events:none}
+.carta.bien .cara{background-color:#c8f4d4;box-shadow:0 0 0 4px var(--verde),0 0 26px var(--verde)}
+.carta.mal .cara{background-color:#ffd0d0;box-shadow:0 0 0 4px var(--rojo),0 0 26px var(--rojo)}
+.carta.mal{animation:tiembla .45s}
+
+/* guía y ayudas */
+#guia{margin-left:auto;font-size:23px;color:var(--blanco);background:var(--hondo);border-radius:8px;padding:2px 12px;white-space:nowrap}
+#guia:empty{display:none}
+#guia.listo{background:var(--verde);color:var(--tinta);text-shadow:none;animation:pop .3s}
+.hueco-c.siguiente{background:rgba(255,196,66,.3);box-shadow:0 0 14px var(--oro)}
+.linea-puesta,.puesto[data-q]{cursor:pointer}
+.linea-puesta{display:inline-block;animation:entra .25s}
+.linea-puesta:hover,.puesto[data-q]:hover{outline:2px dashed var(--rojo);outline-offset:2px}
+@keyframes entra{from{translate:-30px;opacity:0}}
+.marcador small,.cuenta small{display:block;text-align:center;font-size:19px;color:var(--gris);line-height:1.1;margin-top:3px}
+.cuenta{flex-wrap:wrap;row-gap:0}.cuenta small{width:100%;font-family:pix}
+.objetivo{padding:6px 8px}
+.lado{gap:8px}
+.datos b{font-size:40px}
+.pipa .spr{width:72px;height:72px}
+.estudio .objetivo,.estudio .marcador,.estudio .cuenta,.estudio .datos,.estudio .pie-lado,.estudio .comodines>.hueco{display:none}
+.estudio .zona{grid-template-rows:52px minmax(0,1fr) auto 56px}
+.estudio .ayuda b{display:none}
+.estudio-info{padding:10px;text-align:center;font-size:22px;display:flex;flex-direction:column;gap:10px}
+.botones button{white-space:nowrap}
+
+/* repaso comparado */
+.repaso h4{font-size:21px;font-weight:400;color:var(--gris)}
+.comparar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.repaso .comparar pre{columns:1;margin:0;font-size:20px;line-height:1.05}
+.comparar pre.no{background:rgba(240,82,84,.2)}
+.comparar pre.si{background:rgba(78,196,132,.12)}
+
+/* ventanas */
+#modal{position:fixed;inset:0;z-index:36;background:rgba(15,10,28,.78);display:grid;place-items:center;text-shadow:2px 2px 0 var(--tinta)}
+#modal[hidden],#anuncio[hidden],#crt[hidden]{display:none}
+.ventana{zoom:var(--zm,1);padding:20px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:27px;width:520px;max-height:700px;overflow:auto;animation:entra-v .25s cubic-bezier(.2,1.5,.4,1)}
+.ventana>button{width:100%;flex:none}
+.ventana h2{font-size:60px}
+.ventana h3{font-size:42px;color:var(--oro);line-height:1}
+.ventana.ancha{width:900px}
+.ventana.ancha>button{width:auto}
+@keyframes entra-v{from{scale:.6;opacity:0}}
+.traza{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;width:100%;text-align:left}
+.t-codigo{background:var(--hondo);border-radius:10px;padding:8px 0;max-height:390px;overflow:auto;font-size:23px;line-height:1.1}
+.t-codigo>div{display:flex;gap:10px;padding:0 10px;border-left:6px solid transparent;white-space:pre-wrap}
+.t-codigo em{font-style:normal;color:var(--borde);width:24px;text-align:right;flex:none}
+.t-codigo .aqui{background:rgba(255,196,66,.22);border-color:var(--oro)}
+.t-lado{display:flex;flex-direction:column;gap:6px;min-width:0}
+.t-lado h4,.hoja-modal h4{font-weight:400;font-size:24px;color:var(--oro)}
+#t-vars{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-content:flex-start}
+.var{background:var(--hondo);border:2px solid var(--borde);border-radius:8px;padding:0 8px;font-size:22px;overflow-wrap:anywhere}
+.var b{font-weight:400;color:var(--oro)}
+.var.nueva{border-color:var(--oro);animation:pop .35s}
+#t-salida{font:inherit;font-size:22px;background:#0c0a14;color:var(--verde);border-radius:8px;padding:6px 10px;min-height:90px;max-height:200px;overflow:auto;white-space:pre-wrap}
+#t-info{font-size:23px;min-height:52px;line-height:1.05}
+.hoja-modal{width:100%;text-align:left;max-height:520px;overflow:auto}
+.hoja-modal pre{font:inherit;font-size:22px;background:var(--hondo);border-radius:8px;padding:6px 12px;margin:4px 0 12px;white-space:pre-wrap}
+
+/* anuncios */
+#anuncio{position:fixed;inset:0;z-index:33;pointer-events:none;display:grid;place-items:center;text-align:center;animation:anuncio 1.5s forwards;text-shadow:3px 3px 0 var(--tinta)}
+#anuncio>div{width:100%;padding:18px 0;background:color-mix(in srgb,var(--c),transparent 12%);border-block:6px solid var(--tinta);display:flex;flex-direction:column;align-items:center}
+#anuncio h2{font-size:min(9vw,90px);color:var(--blanco)}
+#anuncio p{font-size:min(5vw,34px)}
+@keyframes anuncio{0%{translate:-100%}14%,82%{translate:0}100%{translate:100%;opacity:0}}
+
+.vertical .menu-botones{grid-template-columns:300px 300px}
+.vertical .comparar{grid-template-columns:1fr}
+.vertical .estudio-info{grid-column:1/-1}
+.vertical .marcador small{font-size:17px}
+.vertical #guia{font-size:19px}
+.vertical .editor header{flex-wrap:wrap}
+@media (max-width:700px){.ventana{width:520px}.ventana.ancha{width:600px}.traza{grid-template-columns:1fr}.t-codigo{max-height:260px}}
 </style>
 </head>
 <body>
@@ -211,1774 +309,11 @@ h2{font-size:72px;color:var(--oro);line-height:1}
 <div id="mesa"><div id="temblor"><main id="pantalla"></main></div></div>
 <canvas id="chispas"></canvas>
 <div id="globo" hidden></div>
+<div id="modal" hidden></div>
+<div id="anuncio" hidden></div>
 <div id="crt"></div>
 <div id="cortina"></div>
-<script>const MESAS=[
- {
-  "nombre": "Intro y variables",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "x = 5\nx = x + 3\nprint(x)",
-    "solucion": [
-     "8"
-    ],
-    "trampas": [
-     "5",
-     "53",
-     "x + 3"
-    ],
-    "salida": "8",
-    "explica": "Una variable puede cambiar: se calcula x + 3 y se guarda otra vez en x.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "a = \"3\"\nb = \"4\"\nprint(a + b)",
-    "solucion": [
-     "34"
-    ],
-    "trampas": [
-     "7",
-     "12",
-     "Error"
-    ],
-    "salida": "34",
-    "explica": "Entre comillas son textos (str): el + los pega, no los suma.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "a = int(\"3\")\nprint(a + 4)",
-    "solucion": [
-     "7"
-    ],
-    "trampas": [
-     "34",
-     "Error",
-     "3"
-    ],
-    "salida": "7",
-    "explica": "int() convierte el texto en número entero.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 7 / 2\nprint(n)",
-    "solucion": [
-     "3.5"
-    ],
-    "trampas": [
-     "3",
-     "4",
-     "Error"
-    ],
-    "salida": "3.5",
-    "explica": "La división / siempre da un float.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "edad = input()\nprint(edad + edad)",
-    "solucion": [
-     "1717"
-    ],
-    "trampas": [
-     "34",
-     "17",
-     "Error"
-    ],
-    "salida": "1717",
-    "explica": "input() SIEMPRE devuelve texto, aunque escribas un número.",
-    "entradas": [
-     "17"
-    ]
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Pide la edad y súmale 1.",
-    "codigo": "edad = ___(___())\nprint(edad + 1)",
-    "solucion": [
-     "int",
-     "input"
-    ],
-    "trampas": [
-     "str",
-     "print",
-     "len"
-    ],
-    "salida": "21",
-    "explica": "input() lee texto y int() lo convierte a entero.",
-    "entradas": [
-     "20"
-    ]
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Guarda un número con decimales.",
-    "codigo": "precio = ___(\"2.5\")\nprint(precio * 2)",
-    "solucion": [
-     "float"
-    ],
-    "trampas": [
-     "int",
-     "str",
-     "bool"
-    ],
-    "salida": "5.0",
-    "explica": "float() convierte a decimal. int(\"2.5\") daría error.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Muestra el nombre guardado.",
-    "codigo": "nombre ___ \"Eva\"\n___(nombre)",
-    "solucion": [
-     "=",
-     "print"
-    ],
-    "trampas": [
-     "==",
-     "input",
-     "int"
-    ],
-    "salida": "Eva",
-    "explica": "= asigna un valor; == solo compara.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "v = True\nprint(not v)",
-    "solucion": [
-     "False"
-    ],
-    "trampas": [
-     "True",
-     "not v",
-     "0"
-    ],
-    "salida": "False",
-    "explica": "not invierte un booleano.",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Pide un nombre y saluda.",
-    "codigo": "",
-    "solucion": [
-     "nombre = input()",
-     "saludo = \"Hola \" + nombre",
-     "print(saludo)"
-    ],
-    "trampas": [],
-    "salida": "Hola Leo",
-    "explica": "Primero se lee, luego se construye el texto y al final se muestra.",
-    "entradas": [
-     "Leo"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Calcula el área de un rectángulo.",
-    "codigo": "",
-    "solucion": [
-     "base = int(input())",
-     "altura = int(input())",
-     "area = base * altura",
-     "print(area)"
-    ],
-    "trampas": [],
-    "salida": "12",
-    "explica": "No puedes usar una variable antes de crearla.",
-    "entradas": [
-     "3",
-     "4"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "¿Quién creó Python?",
-    "codigo": "",
-    "solucion": [
-     "Guido van Rossum"
-    ],
-    "trampas": [
-     "Monty Python",
-     "Bill Gates",
-     "Linus Torvalds"
-    ],
-    "salida": "",
-    "explica": "Lo lanzó en 1991 el neerlandés Guido van Rossum.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "¿A qué debe Python su nombre?",
-    "codigo": "",
-    "solucion": [
-     "A los Monty Python"
-    ],
-    "trampas": [
-     "A la serpiente pitón",
-     "A su creador",
-     "A una ciudad"
-    ],
-    "salida": "",
-    "explica": "Honra al grupo de humor británico Monty Python.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "¿Con qué extensión se guarda un programa de Python?",
-    "codigo": "",
-    "solucion": [
-     ".py"
-    ],
-    "trampas": [
-     ".pt",
-     ".python",
-     ".exe"
-    ],
-    "salida": "",
-    "explica": "Por ejemplo: programa.py",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "¿Cómo ejecutas programa.py desde la terminal?",
-    "codigo": "",
-    "solucion": [
-     "python programa.py"
-    ],
-    "trampas": [
-     "run programa.py",
-     "programa.py python",
-     "open programa"
-    ],
-    "salida": "",
-    "explica": "También vale el botón Play de VS Code.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "Al instalar en Windows, ¿qué casilla hay que marcar?",
-    "codigo": "",
-    "solucion": [
-     "Add Python to PATH"
-    ],
-    "trampas": [
-     "Install as admin",
-     "Precompile library",
-     "Download debug"
-    ],
-    "salida": "",
-    "explica": "Así la terminal encuentra Python.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "¿Qué tipo de dato es 3.14?",
-    "codigo": "",
-    "solucion": [
-     "float"
-    ],
-    "trampas": [
-     "int",
-     "str",
-     "bool"
-    ],
-    "salida": "",
-    "explica": "float: números con parte decimal.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Condicionales",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 4\nif n > 5:\n    print(\"A\")\nelse:\n    print(\"B\")",
-    "solucion": [
-     "B"
-    ],
-    "trampas": [
-     "A",
-     "AB",
-     "Nada"
-    ],
-    "salida": "B",
-    "explica": "4 > 5 es falso, así que entra por el else.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 10\nif n > 5:\n    print(\"uno\")\nelif n > 8:\n    print(\"dos\")",
-    "solucion": [
-     "uno"
-    ],
-    "trampas": [
-     "dos",
-     "uno dos",
-     "Nada"
-    ],
-    "salida": "uno",
-    "explica": "En if/elif solo se ejecuta la PRIMERA condición verdadera.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "x = 3\nprint(x > 1 and x < 3)",
-    "solucion": [
-     "False"
-    ],
-    "trampas": [
-     "True",
-     "3",
-     "Error"
-    ],
-    "salida": "False",
-    "explica": "and exige que las dos sean verdaderas, y 3 < 3 es falso.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "x = 3\nprint(x == 5 or x != 5)",
-    "solucion": [
-     "True"
-    ],
-    "trampas": [
-     "False",
-     "3",
-     "Error"
-    ],
-    "salida": "True",
-    "explica": "or basta con que una sea verdadera.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Muestra \"Aprobado\" con un 5 o más.",
-    "codigo": "nota = 5\nif nota ___ 5:\n    print(\"Aprobado\")\n___:\n    print(\"Suspenso\")",
-    "solucion": [
-     ">=",
-     "else"
-    ],
-    "trampas": [
-     ">",
-     "elif",
-     "<"
-    ],
-    "salida": "Aprobado",
-    "explica": ">= incluye el 5. else recoge el resto de casos.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Tres caminos posibles.",
-    "codigo": "t = 15\nif t > 25:\n    print(\"calor\")\n___ t > 10:\n    print(\"templado\")\nelse:\n    print(\"frío\")",
-    "solucion": [
-     "elif"
-    ],
-    "trampas": [
-     "else",
-     "else if",
-     "case"
-    ],
-    "salida": "templado",
-    "explica": "elif significa \"si no, si...\".",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Usa la sentencia Según de Python.",
-    "codigo": "dia = 2\n___ dia:\n    ___ 1:\n        print(\"lunes\")\n    case 2:\n        print(\"martes\")\n    case _:\n        print(\"otro\")",
-    "solucion": [
-     "match",
-     "case"
-    ],
-    "trampas": [
-     "switch",
-     "if",
-     "elif"
-    ],
-    "salida": "martes",
-    "explica": "match evalúa la variable y case compara; case _ es el de por defecto.",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Di si el número es positivo, negativo o cero.",
-    "codigo": "",
-    "solucion": [
-     "n = int(input())",
-     "if n > 0:",
-     "    print(\"positivo\")",
-     "elif n < 0:",
-     "    print(\"negativo\")",
-     "else:",
-     "    print(\"cero\")"
-    ],
-    "trampas": [],
-    "salida": "negativo",
-    "explica": "El orden siempre es if, elif y por último else.",
-    "entradas": [
-     "-2"
-    ],
-    "libres": [],
-    "casos": [
-     [
-      [
-       "3"
-      ],
-      "positivo"
-     ],
-     [
-      [
-       "0"
-      ],
-      "cero"
-     ]
-    ]
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 1: diferencia de edades.",
-    "codigo": "",
-    "solucion": [
-     "a = int(input())",
-     "b = int(input())",
-     "d = abs(a - b)",
-     "if d == 0:",
-     "    print(\"Misma edad\")",
-     "else:",
-     "    print(d)"
-    ],
-    "trampas": [],
-    "salida": "4",
-    "explica": "abs() hace que la diferencia nunca salga negativa.",
-    "entradas": [
-     "15",
-     "19"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": [
-     [
-      [
-       "8",
-       "8"
-      ],
-      "Misma edad"
-     ]
-    ]
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 2\nmatch n:\n    case 1:\n        print(\"uno\")\n    case _:\n        print(\"otro\")",
-    "solucion": [
-     "otro"
-    ],
-    "trampas": [
-     "uno",
-     "2",
-     "Nada"
-    ],
-    "salida": "otro",
-    "explica": "El guion bajo _ captura lo que no coincide.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Bucle while",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1",
-    "solucion": [
-     "0 1 2"
-    ],
-    "trampas": [
-     "1 2 3",
-     "0 1 2 3",
-     "Infinito"
-    ],
-    "salida": "0 1 2",
-    "explica": "Repite mientras i < 3; cuando i vale 3 ya no entra.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 10\nwhile n > 20:\n    n = n + 1\nprint(n)",
-    "solucion": [
-     "10"
-    ],
-    "trampas": [
-     "20",
-     "21",
-     "Infinito"
-    ],
-    "salida": "10",
-    "explica": "La condición es falsa desde el principio: no entra ni una vez.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "n = 1\nwhile True:\n    n = n * 2\n    if n > 5:\n        break\nprint(n)",
-    "solucion": [
-     "8"
-    ],
-    "trampas": [
-     "6",
-     "4",
-     "Infinito"
-    ],
-    "salida": "8",
-    "explica": "2, 4, 8... con 8 > 5 se ejecuta break.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Evita el bucle infinito.",
-    "codigo": "i = 3\nwhile i > 0:\n    print(i)\n    i = i ___ 1",
-    "solucion": [
-     "-"
-    ],
-    "trampas": [
-     "+",
-     "*",
-     "=="
-    ],
-    "salida": "3 2 1",
-    "explica": "Algo dentro del bucle tiene que hacer falsa la condición.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Simula un Repetir-Hasta.",
-    "codigo": "while ___:\n    x = int(input())\n    if x > 0:\n        ___\nprint(x)",
-    "solucion": [
-     "True",
-     "break"
-    ],
-    "trampas": [
-     "False",
-     "stop",
-     "0"
-    ],
-    "salida": "7",
-    "explica": "Python no tiene do-while: se usa while True + break.",
-    "entradas": [
-     "-1",
-     "7"
-    ]
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Pide contraseña hasta que tenga 8 caracteres (ej. 6).",
-    "codigo": "clave = input()\nwhile ___(clave) ___ 8:\n    print(\"corta\")\n    clave = input()\nprint(\"válida\")",
-    "solucion": [
-     "len",
-     "<"
-    ],
-    "trampas": [
-     "int",
-     ">",
-     "max"
-    ],
-    "salida": "corta válida",
-    "explica": "len() cuenta los caracteres y se repite mientras sean menos de 8.",
-    "entradas": [
-     "hola",
-     "supersecreta"
-    ]
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Cuenta atrás y ¡despegue!",
-    "codigo": "",
-    "solucion": [
-     "n = 3",
-     "while n > 0:",
-     "    print(n)",
-     "    n = n - 1",
-     "print(\"Ya\")"
-    ],
-    "trampas": [],
-    "salida": "3 2 1 Ya",
-    "explica": "Lo que no está sangrado se ejecuta al salir del bucle.",
-    "entradas": [],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 3: el número más grande (acaba con 0).",
-    "codigo": "",
-    "solucion": [
-     "mayor = 0",
-     "n = int(input())",
-     "while n != 0:",
-     "    mayor = max(mayor, n)",
-     "    n = int(input())",
-     "print(mayor)"
-    ],
-    "trampas": [],
-    "salida": "9",
-    "explica": "max() se queda con el mayor visto hasta ahora.",
-    "entradas": [
-     "4",
-     "9",
-     "2",
-     "0"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": [
-     [
-      [
-       "9",
-       "4",
-       "0"
-      ],
-      "9"
-     ]
-    ]
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 4: raíz cuadrada segura.",
-    "codigo": "",
-    "solucion": [
-     "import math",
-     "n = float(input())",
-     "while n < 0:",
-     "    print(\"Error\")",
-     "    n = float(input())",
-     "print(math.sqrt(n))"
-    ],
-    "trampas": [],
-    "salida": "Error 4.0",
-    "explica": "Se repite la petición mientras el número sea negativo.",
-    "entradas": [
-     "-4",
-     "16"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "s = 0\nn = 4\nwhile n > 0:\n    s = s + n\n    n = n - 2\nprint(s)",
-    "solucion": [
-     "6"
-    ],
-    "trampas": [
-     "10",
-     "4",
-     "0"
-    ],
-    "salida": "6",
-    "explica": "Suma 4 y luego 2. Con n = 0 sale del bucle.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "For y listas",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "for i in range(3):\n    print(i)",
-    "solucion": [
-     "0 1 2"
-    ],
-    "trampas": [
-     "1 2 3",
-     "0 1 2 3",
-     "3"
-    ],
-    "salida": "0 1 2",
-    "explica": "range(3) empieza en 0 y el 3 nunca se incluye.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "for i in range(2, 9, 3):\n    print(i)",
-    "solucion": [
-     "2 5 8"
-    ],
-    "trampas": [
-     "2 3 4",
-     "3 6 9",
-     "2 9 3"
-    ],
-    "salida": "2 5 8",
-    "explica": "range(inicio, fin, paso): de 3 en 3 desde el 2.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "notas = [4, 7, 9]\nprint(notas[1])",
-    "solucion": [
-     "7"
-    ],
-    "trampas": [
-     "4",
-     "9",
-     "1"
-    ],
-    "salida": "7",
-    "explica": "Los índices empiezan en 0.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "m = [[1, 2], [3, 4]]\nprint(m[1][0])",
-    "solucion": [
-     "3"
-    ],
-    "trampas": [
-     "2",
-     "1",
-     "4"
-    ],
-    "salida": "3",
-    "explica": "matriz[fila][columna]: fila 1, columna 0.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Muestra del 1 al 4.",
-    "codigo": "for i in ___(1, ___):\n    print(i)",
-    "solucion": [
-     "range",
-     "5"
-    ],
-    "trampas": [
-     "len",
-     "4",
-     "list"
-    ],
-    "salida": "1 2 3 4",
-    "explica": "El fin no se incluye, así que para llegar al 4 hay que poner 5.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Recorre la lista.",
-    "codigo": "frutas = [\"kiwi\", \"pera\"]\n___ f ___ frutas:\n    print(f)",
-    "solucion": [
-     "for",
-     "in"
-    ],
-    "trampas": [
-     "while",
-     "of",
-     "if"
-    ],
-    "salida": "kiwi pera",
-    "explica": "for recorre una secuencia elemento a elemento.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Accede al 6 de la matriz.",
-    "codigo": "m = [[1, 2, 3],\n     [4, 5, 6]]\nprint(m[___][___])",
-    "solucion": [
-     "1",
-     "2"
-    ],
-    "trampas": [
-     "0",
-     "3",
-     "6"
-    ],
-    "salida": "6",
-    "explica": "Segunda fila (1), tercera columna (2).",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Suma todos los números de la lista.",
-    "codigo": "",
-    "solucion": [
-     "nums = [2, 5, 8]",
-     "total = 0",
-     "for n in nums:",
-     "    total = total + n",
-     "print(total)"
-    ],
-    "trampas": [],
-    "salida": "15",
-    "explica": "El acumulador se crea antes del bucle y se muestra después.",
-    "entradas": [],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Recorre toda la matriz.",
-    "codigo": "",
-    "solucion": [
-     "m = [[1, 2], [3, 4]]",
-     "for fila in m:",
-     "    for dato in fila:",
-     "        print(dato)"
-    ],
-    "trampas": [],
-    "salida": "1 2 3 4",
-    "explica": "Dos for anidados: uno para filas y otro para columnas.",
-    "entradas": [],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 2: notas redondeadas (2 notas).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(2):",
-     "    nota = float(input())",
-     "    if round(nota) >= 5:",
-     "        print(\"Aprobado\")",
-     "    else:",
-     "        print(\"Suspenso\")"
-    ],
-    "trampas": [],
-    "salida": "Aprobado Suspenso",
-    "explica": "round() redondea antes de comparar.",
-    "entradas": [
-     "4.6",
-     "4.2"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "for letra in \"SMR\":\n    print(letra)",
-    "solucion": [
-     "S M R"
-    ],
-    "trampas": [
-     "SMR",
-     "0 1 2",
-     "letra"
-    ],
-    "salida": "S M R",
-    "explica": "for también recorre un texto, carácter a carácter.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Matemáticas",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(abs(-12))",
-    "solucion": [
-     "12"
-    ],
-    "trampas": [
-     "-12",
-     "0",
-     "Error"
-    ],
-    "salida": "12",
-    "explica": "abs() da el valor absoluto.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(round(3.14159, 2))",
-    "solucion": [
-     "3.14"
-    ],
-    "trampas": [
-     "3",
-     "3.1",
-     "3.15"
-    ],
-    "salida": "3.14",
-    "explica": "El segundo número de round() son los decimales.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(max(3, 11, 7))",
-    "solucion": [
-     "11"
-    ],
-    "trampas": [
-     "3",
-     "7",
-     "21"
-    ],
-    "salida": "11",
-    "explica": "max() devuelve el mayor.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(min(3, -11, 7))",
-    "solucion": [
-     "-11"
-    ],
-    "trampas": [
-     "3",
-     "7",
-     "11"
-    ],
-    "salida": "-11",
-    "explica": "min() devuelve el menor.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(pow(2, 5))",
-    "solucion": [
-     "32"
-    ],
-    "trampas": [
-     "10",
-     "25",
-     "7"
-    ],
-    "salida": "32",
-    "explica": "pow(base, exponente): 2 elevado a 5.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "import math\nprint(math.sqrt(49))",
-    "solucion": [
-     "7.0"
-    ],
-    "trampas": [
-     "7",
-     "24.5",
-     "2401"
-    ],
-    "salida": "7.0",
-    "explica": "math.sqrt() siempre devuelve un float.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Raíz cuadrada de 81.",
-    "codigo": "___ math\nprint(math.___(81))",
-    "solucion": [
-     "import",
-     "sqrt"
-    ],
-    "trampas": [
-     "from",
-     "raiz",
-     "pow"
-    ],
-    "salida": "9.0",
-    "explica": "Primero import math y luego math.sqrt().",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Ejercicio 5: ¿es un número grande?",
-    "codigo": "r = ___(5, 3)\nif r ___ 100:\n    print(\"Es un número grande\")\nelse:\n    print(r)",
-    "solucion": [
-     "pow",
-     ">"
-    ],
-    "trampas": [
-     "abs",
-     "<",
-     "min"
-    ],
-    "salida": "Es un número grande",
-    "explica": "5 al cubo son 125, mayor que 100.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Diferencia siempre positiva.",
-    "codigo": "print(___(3 - 10))",
-    "solucion": [
-     "abs"
-    ],
-    "trampas": [
-     "round",
-     "max",
-     "int"
-    ],
-    "salida": "7",
-    "explica": "abs(-7) es 7.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Muestra π con dos decimales.",
-    "codigo": "import math\nprint(___(math.___, 2))",
-    "solucion": [
-     "round",
-     "pi"
-    ],
-    "trampas": [
-     "abs",
-     "PI",
-     "sqrt"
-    ],
-    "salida": "3.14",
-    "explica": "math.pi vale 3.14159...",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Muestra la mayor y la menor nota.",
-    "codigo": "",
-    "solucion": [
-     "a = float(input())",
-     "b = float(input())",
-     "print(max(a, b))",
-     "print(min(a, b))"
-    ],
-    "trampas": [],
-    "salida": "8.0 3.0",
-    "explica": "Se leen las dos antes de compararlas.",
-    "entradas": [
-     "3",
-     "8"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "import math\nprint(math.sin(0))",
-    "solucion": [
-     "0.0"
-    ],
-    "trampas": [
-     "1.0",
-     "0",
-     "3.14"
-    ],
-    "salida": "0.0",
-    "explica": "math.sin() es una razón trigonométrica del módulo math.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "import math\nprint(math.cos(0))",
-    "solucion": [
-     "1.0"
-    ],
-    "trampas": [
-     "0.0",
-     "0",
-     "3.14"
-    ],
-    "salida": "1.0",
-    "explica": "math.cos() es una razón trigonométrica del módulo math.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Cadenas",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(len(\"Python 3\"))",
-    "solucion": [
-     "8"
-    ],
-    "trampas": [
-     "7",
-     "6",
-     "9"
-    ],
-    "salida": "8",
-    "explica": "El espacio también cuenta.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(\"Hola\".upper())",
-    "solucion": [
-     "HOLA"
-    ],
-    "trampas": [
-     "hola",
-     "Hola",
-     "hOLA"
-    ],
-    "salida": "HOLA",
-    "explica": ".upper() pasa a MAYÚSCULAS.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "t = \"abc\"\nt.upper()\nprint(t)",
-    "solucion": [
-     "abc"
-    ],
-    "trampas": [
-     "ABC",
-     "Abc",
-     "Error"
-    ],
-    "salida": "abc",
-    "explica": "Las cadenas son inmutables: hay que guardar lo que devuelve el método.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(\"a b c\".split())",
-    "solucion": [
-     "['a', 'b', 'c']"
-    ],
-    "trampas": [
-     "abc",
-     "['abc']",
-     "3"
-    ],
-    "salida": "['a', 'b', 'c']",
-    "explica": ".split() divide el texto en una lista.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Ejercicio 7: gritar o susurrar.",
-    "codigo": "for p in [\"Teclado\", \"Sol\"]:\n    if len(p) > 5:\n        print(p.___())\n    else:\n        print(p.___())",
-    "solucion": [
-     "upper",
-     "lower"
-    ],
-    "trampas": [
-     "strip",
-     "split",
-     "len"
-    ],
-    "salida": "TECLADO sol",
-    "explica": "Más de 5 letras: mayúsculas; si no, minúsculas.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Ejercicio 8: limpia y saluda.",
-    "codigo": "n = \"  ANA  \".___()\nif n.___() == \"ana\":\n    print(\"¡Hola Ana!\")",
-    "solucion": [
-     "strip",
-     "lower"
-    ],
-    "trampas": [
-     "upper",
-     "split",
-     "len"
-    ],
-    "salida": "¡Hola Ana!",
-    "explica": ".strip() quita espacios y .lower() permite comparar sin mayúsculas.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Ejercicio 9: censura la palabra.",
-    "codigo": "f = \"eres tonto\"\nprint(f.___(\"tonto\", \"___\"))",
-    "solucion": [
-     "replace",
-     "****"
-    ],
-    "trampas": [
-     "split",
-     "tonto",
-     "strip"
-    ],
-    "salida": "eres ****",
-    "explica": ".replace(a, b) cambia a por b.",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 9 completo (termina con \"salir\").",
-    "codigo": "",
-    "solucion": [
-     "f = input()",
-     "while f != \"salir\":",
-     "    f = f.replace(\"tonto\", \"****\")",
-     "    print(f)",
-     "    f = input()"
-    ],
-    "trampas": [],
-    "salida": "hola ****",
-    "explica": "Se vuelve a pedir la frase al final de cada vuelta.",
-    "entradas": [
-     "hola tonto",
-     "salir"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 10: ¿frase larga o corta?",
-    "codigo": "",
-    "solucion": [
-     "frase = input()",
-     "palabras = frase.split()",
-     "if len(palabras) > 4:",
-     "    print(\"Frase larga\")",
-     "else:",
-     "    print(\"Frase corta\")"
-    ],
-    "trampas": [],
-    "salida": "Frase corta",
-    "explica": "split() separa en palabras y len() las cuenta.",
-    "entradas": [
-     "me gusta python"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "print(\"banana\".replace(\"a\", \"o\"))",
-    "solucion": [
-     "bonono"
-    ],
-    "trampas": [
-     "bonana",
-     "banana",
-     "bnn"
-    ],
-    "salida": "bonono",
-    "explica": ".replace() cambia TODAS las apariciones.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Funciones",
-  "preguntas": [
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "def doble(n):\n    return n * 2\n\nprint(doble(6))",
-    "solucion": [
-     "12"
-    ],
-    "trampas": [
-     "6",
-     "66",
-     "n * 2"
-    ],
-    "salida": "12",
-    "explica": "return devuelve el resultado al sitio donde se llamó.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "def saluda():\n    print(\"hey\")\n\nsaluda()\nsaluda()",
-    "solucion": [
-     "hey hey"
-    ],
-    "trampas": [
-     "hey",
-     "Nada",
-     "saluda"
-    ],
-    "salida": "hey hey",
-    "explica": "Un procedimiento se ejecuta cada vez que lo llamas.",
-    "entradas": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "def resta(a, b):\n    return a - b\n\nprint(resta(2, 10))",
-    "solucion": [
-     "-8"
-    ],
-    "trampas": [
-     "8",
-     "12",
-     "210"
-    ],
-    "salida": "-8",
-    "explica": "Los argumentos entran en el orden de los parámetros.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Define una función que sume.",
-    "codigo": "___ suma(a, b):\n    ___ a + b\n\nprint(suma(2, 3))",
-    "solucion": [
-     "def",
-     "return"
-    ],
-    "trampas": [
-     "func",
-     "print",
-     "function"
-    ],
-    "salida": "5",
-    "explica": "def declara y return devuelve.",
-    "entradas": []
-   },
-   {
-    "tipo": "completa",
-    "enunciado": "Llama a la función.",
-    "codigo": "def area(lado):\n    return lado * lado\n\nprint(___(___))",
-    "solucion": [
-     "area",
-     "4"
-    ],
-    "trampas": [
-     "lado",
-     "def",
-     "16"
-    ],
-    "salida": "16",
-    "explica": "Se llama por su nombre con un argumento.",
-    "entradas": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Un procedimiento que saluda.",
-    "codigo": "",
-    "solucion": [
-     "def saludar(nombre):",
-     "    print(\"Hola \" + nombre)",
-     "saludar(\"Sam\")"
-    ],
-    "trampas": [],
-    "salida": "Hola Sam",
-    "explica": "La función se define ANTES de llamarla.",
-    "entradas": [],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Función que dice si es mayor de edad.",
-    "codigo": "",
-    "solucion": [
-     "def mayor(edad):",
-     "    if edad >= 18:",
-     "        return \"Sí\"",
-     "    return \"No\"",
-     "print(mayor(20))"
-    ],
-    "trampas": [],
-    "salida": "Sí",
-    "explica": "return corta la función en ese punto.",
-    "entradas": [],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Media de dos notas.",
-    "codigo": "",
-    "solucion": [
-     "def media(a, b):",
-     "    s = a + b",
-     "    return s / 2",
-     "m = media(4, 8)",
-     "print(m)"
-    ],
-    "trampas": [],
-    "salida": "6.0",
-    "explica": "Guarda el valor devuelto en una variable para usarlo.",
-    "entradas": [],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "imprime",
-    "enunciado": "¿Qué sale por pantalla?",
-    "codigo": "def g(n):\n    return n + 1\n\nprint(g(g(g(0))))",
-    "solucion": [
-     "3"
-    ],
-    "trampas": [
-     "1",
-     "0",
-     "111"
-    ],
-    "salida": "3",
-    "explica": "Se resuelve de dentro hacia fuera.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "Ejecuta instrucciones pero NO devuelve ningún valor:",
-    "codigo": "",
-    "solucion": [
-     "Procedimiento"
-    ],
-    "trampas": [
-     "Función",
-     "Bucle",
-     "Matriz"
-    ],
-    "salida": "",
-    "explica": "Un procedimiento no lleva return.",
-    "entradas": []
-   },
-   {
-    "tipo": "teoria",
-    "enunciado": "Procesa datos y devuelve un resultado con return:",
-    "codigo": "",
-    "solucion": [
-     "Función"
-    ],
-    "trampas": [
-     "Procedimiento",
-     "Condicional",
-     "Variable"
-    ],
-    "salida": "",
-    "explica": "Así puedes guardar el resultado y operar con él.",
-    "entradas": []
-   }
-  ]
- },
- {
-  "nombre": "Los 10 ejercicios",
-  "preguntas": [
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 1: diferencia de edades (3 veces).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(3):",
-     "    a = int(input())",
-     "    b = int(input())",
-     "    d = abs(a - b)",
-     "    if d == 0:",
-     "        print(\"Tienen la misma edad\")",
-     "    else:",
-     "        print(d)"
-    ],
-    "trampas": [],
-    "salida": "4 Tienen la misma edad 5",
-    "explica": "abs() evita diferencias negativas.",
-    "entradas": [
-     "15",
-     "19",
-     "20",
-     "20",
-     "30",
-     "25"
-    ],
-    "libres": [
-     [
-      1,
-      2
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 2: notas redondeadas (4 notas).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(4):",
-     "    nota = float(input())",
-     "    if round(nota) >= 5:",
-     "        print(\"Aprobado\")",
-     "    else:",
-     "        print(\"Suspenso\")"
-    ],
-    "trampas": [],
-    "salida": "Aprobado Suspenso Aprobado Suspenso",
-    "explica": "Primero round() y luego se compara con 5.",
-    "entradas": [
-     "4.6",
-     "3.2",
-     "7.5",
-     "4.4"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 3: el número más grande.",
-    "codigo": "",
-    "solucion": [
-     "mayor = 0",
-     "n = float(input())",
-     "while n != 0:",
-     "    mayor = max(mayor, n)",
-     "    n = float(input())",
-     "print(mayor)"
-    ],
-    "trampas": [],
-    "salida": "9.0",
-    "explica": "max() se queda con el mayor visto.",
-    "entradas": [
-     "4",
-     "9",
-     "2",
-     "0"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": [
-     [
-      [
-       "9",
-       "4",
-       "0"
-      ],
-      "9.0"
-     ]
-    ]
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 4: raíz cuadrada segura.",
-    "codigo": "",
-    "solucion": [
-     "import math",
-     "n = float(input())",
-     "while n < 0:",
-     "    print(\"Error, no se puede calcular la raíz de un negativo\")",
-     "    n = float(input())",
-     "print(math.sqrt(n))"
-    ],
-    "trampas": [],
-    "salida": "Error, no se puede calcular la raíz de un negativo 4.0",
-    "explica": "Se vuelve a pedir mientras sea negativo.",
-    "entradas": [
-     "-4",
-     "16"
-    ],
-    "libres": [
-     [
-      0,
-      1
-     ]
-    ],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 5: calculadora de potencias (3 veces).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(3):",
-     "    base = int(input())",
-     "    exponente = int(input())",
-     "    r = pow(base, exponente)",
-     "    if r > 100:",
-     "        print(\"Es un número grande\")",
-     "    else:",
-     "        print(r)"
-    ],
-    "trampas": [],
-    "salida": "Es un número grande 8 Es un número grande",
-    "explica": "pow(base, exponente) y después se compara con 100.",
-    "entradas": [
-     "5",
-     "3",
-     "2",
-     "3",
-     "10",
-     "3"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 6: contraseña de 8 caracteres.",
-    "codigo": "",
-    "solucion": [
-     "clave = input()",
-     "while len(clave) < 8:",
-     "    print(\"Contraseña demasiado corta, inténtalo de nuevo\")",
-     "    clave = input()",
-     "print(\"Contraseña válida\")"
-    ],
-    "trampas": [],
-    "salida": "Contraseña demasiado corta, inténtalo de nuevo Contraseña válida",
-    "explica": "len() cuenta los caracteres.",
-    "entradas": [
-     "hola",
-     "supersecreta"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 7: gritar o susurrar (3 palabras).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(3):",
-     "    palabra = input()",
-     "    if len(palabra) > 5:",
-     "        print(palabra.upper())",
-     "    else:",
-     "        print(palabra.lower())"
-    ],
-    "trampas": [],
-    "salida": "TECLADO sol PANTALLA",
-    "explica": "Más de 5 letras: MAYÚSCULAS.",
-    "entradas": [
-     "teclado",
-     "SOL",
-     "Pantalla"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 8: limpiador de nombres (4 nombres).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(4):",
-     "    nombre = input().strip()",
-     "    if nombre.lower() == \"ana\":",
-     "        print(\"¡Hola Ana, qué alegría verte!\")",
-     "    else:",
-     "        print(\"Bienvenido/a \" + nombre)"
-    ],
-    "trampas": [],
-    "salida": "¡Hola Ana, qué alegría verte! Bienvenido/a Leo ¡Hola Ana, qué alegría verte! Bienvenido/a Eva",
-    "explica": ".strip() limpia y .lower() compara sin mirar mayúsculas.",
-    "entradas": [
-     "  ANA ",
-     "Leo",
-     "ana",
-     " Eva"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 9: censurar una palabra.",
-    "codigo": "",
-    "solucion": [
-     "frase = input()",
-     "while frase != \"salir\":",
-     "    print(frase.replace(\"tonto\", \"****\"))",
-     "    frase = input()"
-    ],
-    "trampas": [],
-    "salida": "hola **** adiós",
-    "explica": "Se repite hasta que escriban salir.",
-    "entradas": [
-     "hola tonto",
-     "adiós",
-     "salir"
-    ],
-    "libres": [],
-    "casos": []
-   },
-   {
-    "tipo": "ordena",
-    "enunciado": "Ejercicio 10: contar palabras (3 frases).",
-    "codigo": "",
-    "solucion": [
-     "for i in range(3):",
-     "    frase = input()",
-     "    palabras = frase.split()",
-     "    if len(palabras) > 4:",
-     "        print(\"Frase larga\")",
-     "    else:",
-     "        print(\"Frase corta\")"
-    ],
-    "trampas": [],
-    "salida": "Frase corta Frase larga Frase corta",
-    "explica": "split() separa y len() cuenta.",
-    "entradas": [
-     "me gusta python",
-     "hoy vamos a jugar a cartas",
-     "adiós"
-    ],
-    "libres": [],
-    "casos": []
-   }
-  ]
- }
-];
+<script>const MESAS=[{"nombre":"Intro y variables","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"x = 5\nx = x + 3\nprint(x)","solucion":["8"],"trampas":["5","53","x + 3"],"salida":"8","explica":"Una variable puede cambiar: se calcula x + 3 y se guarda otra vez en x.","entradas":[],"traza":[[1,{"x":"5"},"",""],[2,{"x":"8"},"",""],[3,{"x":"8"},"8",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"a = \"3\"\nb = \"4\"\nprint(a + b)","solucion":["34"],"trampas":["7","12","Error"],"salida":"34","explica":"Entre comillas son textos (str): el + los pega, no los suma.","entradas":[],"traza":[[1,{"a":"'3'"},"",""],[2,{"a":"'3'","b":"'4'"},"",""],[3,{"a":"'3'","b":"'4'"},"34",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"a = int(\"3\")\nprint(a + 4)","solucion":["7"],"trampas":["34","Error","3"],"salida":"7","explica":"int() convierte el texto en número entero.","entradas":[],"traza":[[1,{"a":"3"},"",""],[2,{"a":"3"},"7",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 7 / 2\nprint(n)","solucion":["3.5"],"trampas":["3","4","Error"],"salida":"3.5","explica":"La división / siempre da un float.","entradas":[],"traza":[[1,{"n":"3.5"},"",""],[2,{"n":"3.5"},"3.5",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"edad = input()\nprint(edad + edad)","solucion":["1717"],"trampas":["34","17","Error"],"salida":"1717","explica":"input() SIEMPRE devuelve texto, aunque escribas un número.","entradas":["17"],"traza":[[1,{"edad":"'17'"},"",""],[2,{"edad":"'17'"},"1717",""]]},{"tipo":"completa","enunciado":"Pide la edad y súmale 1.","codigo":"edad = ___(___())\nprint(edad + 1)","solucion":["int","input"],"trampas":["str","print","len"],"salida":"21","explica":"input() lee texto y int() lo convierte a entero.","entradas":["20"],"traza":[[1,{"edad":"20"},"",""],[2,{"edad":"20"},"21",""]]},{"tipo":"completa","enunciado":"Guarda un número con decimales.","codigo":"precio = ___(\"2.5\")\nprint(precio * 2)","solucion":["float"],"trampas":["int","str","bool"],"salida":"5.0","explica":"float() convierte a decimal. int(\"2.5\") daría error.","entradas":[],"traza":[[1,{"precio":"2.5"},"",""],[2,{"precio":"2.5"},"5.0",""]]},{"tipo":"completa","enunciado":"Muestra el nombre guardado.","codigo":"nombre ___ \"Eva\"\n___(nombre)","solucion":["=","print"],"trampas":["==","input","int"],"salida":"Eva","explica":"= asigna un valor; == solo compara.","entradas":[],"traza":[[1,{"nombre":"'Eva'"},"",""],[2,{"nombre":"'Eva'"},"Eva",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"v = True\nprint(not v)","solucion":["False"],"trampas":["True","not v","0"],"salida":"False","explica":"not invierte un booleano.","entradas":[],"traza":[[1,{"v":"True"},"",""],[2,{"v":"True"},"False",""]]},{"tipo":"ordena","enunciado":"Pide un nombre y saluda.","codigo":"","solucion":["nombre = input()","saludo = \"Hola \" + nombre","print(saludo)"],"trampas":[],"salida":"Hola Leo","explica":"Primero se lee, luego se construye el texto y al final se muestra.","entradas":["Leo"],"libres":[],"casos":[],"traza":[[1,{"nombre":"'Leo'"},"",""],[2,{"nombre":"'Leo'","saludo":"'Hola Leo'"},"",""],[3,{"nombre":"'Leo'","saludo":"'Hola Leo'"},"Hola Leo",""]]},{"tipo":"ordena","enunciado":"Calcula el área de un rectángulo.","codigo":"","solucion":["base = int(input())","altura = int(input())","area = base * altura","print(area)"],"trampas":[],"salida":"12","explica":"No puedes usar una variable antes de crearla.","entradas":["3","4"],"libres":[[0,1]],"casos":[],"traza":[[1,{"base":"3"},"",""],[2,{"base":"3","altura":"4"},"",""],[3,{"base":"3","altura":"4","area":"12"},"",""],[4,{"base":"3","altura":"4","area":"12"},"12",""]]},{"tipo":"teoria","enunciado":"¿Quién creó Python?","codigo":"","solucion":["Guido van Rossum"],"trampas":["Monty Python","Bill Gates","Linus Torvalds"],"salida":"","explica":"Lo lanzó en 1991 el neerlandés Guido van Rossum.","entradas":[]},{"tipo":"teoria","enunciado":"¿A qué debe Python su nombre?","codigo":"","solucion":["A los Monty Python"],"trampas":["A la serpiente pitón","A su creador","A una ciudad"],"salida":"","explica":"Honra al grupo de humor británico Monty Python.","entradas":[]},{"tipo":"teoria","enunciado":"¿Con qué extensión se guarda un programa de Python?","codigo":"","solucion":[".py"],"trampas":[".pt",".python",".exe"],"salida":"","explica":"Por ejemplo: programa.py","entradas":[]},{"tipo":"teoria","enunciado":"¿Cómo ejecutas programa.py desde la terminal?","codigo":"","solucion":["python programa.py"],"trampas":["run programa.py","programa.py python","open programa"],"salida":"","explica":"También vale el botón Play de VS Code.","entradas":[]},{"tipo":"teoria","enunciado":"Al instalar en Windows, ¿qué casilla hay que marcar?","codigo":"","solucion":["Add Python to PATH"],"trampas":["Install as admin","Precompile library","Download debug"],"salida":"","explica":"Así la terminal encuentra Python.","entradas":[]},{"tipo":"teoria","enunciado":"¿Qué tipo de dato es 3.14?","codigo":"","solucion":["float"],"trampas":["int","str","bool"],"salida":"","explica":"float: números con parte decimal.","entradas":[]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"a = 10\nb = a\na = 20\nprint(b)","solucion":["10"],"trampas":["20","a","Error"],"salida":"10","explica":"b guardó el valor que tenía a en ese momento.","entradas":[],"traza":[[1,{"a":"10"},"",""],[2,{"a":"10","b":"10"},"",""],[3,{"a":"20","b":"10"},"",""],[4,{"a":"20","b":"10"},"10",""]]},{"tipo":"completa","enunciado":"Muestra el doble del número escrito.","codigo":"n = ___(input())\nprint(n ___ 2)","solucion":["int","*"],"trampas":["str","+","len"],"salida":"14","explica":"Sin int() tendrías un texto.","entradas":["7"],"traza":[[1,{"n":"7"},"",""],[2,{"n":"7"},"14",""]]}]},{"nombre":"Condicionales","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 4\nif n > 5:\n    print(\"A\")\nelse:\n    print(\"B\")","solucion":["B"],"trampas":["A","AB","Nada"],"salida":"B","explica":"4 > 5 es falso, así que entra por el else.","entradas":[],"traza":[[1,{"n":"4"},"",""],[2,{"n":"4"},"",""],[5,{"n":"4"},"B",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 10\nif n > 5:\n    print(\"uno\")\nelif n > 8:\n    print(\"dos\")","solucion":["uno"],"trampas":["dos","uno dos","Nada"],"salida":"uno","explica":"En if/elif solo se ejecuta la PRIMERA condición verdadera.","entradas":[],"traza":[[1,{"n":"10"},"",""],[2,{"n":"10"},"",""],[3,{"n":"10"},"uno",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"x = 3\nprint(x > 1 and x < 3)","solucion":["False"],"trampas":["True","3","Error"],"salida":"False","explica":"and exige que las dos sean verdaderas, y 3 < 3 es falso.","entradas":[],"traza":[[1,{"x":"3"},"",""],[2,{"x":"3"},"False",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"x = 3\nprint(x == 5 or x != 5)","solucion":["True"],"trampas":["False","3","Error"],"salida":"True","explica":"or basta con que una sea verdadera.","entradas":[],"traza":[[1,{"x":"3"},"",""],[2,{"x":"3"},"True",""]]},{"tipo":"completa","enunciado":"Muestra \"Aprobado\" con un 5 o más.","codigo":"nota = 5\nif nota ___ 5:\n    print(\"Aprobado\")\n___:\n    print(\"Suspenso\")","solucion":[">=","else"],"trampas":[">","elif","<"],"salida":"Aprobado","explica":">= incluye el 5. else recoge el resto de casos.","entradas":[],"traza":[[1,{"nota":"5"},"",""],[2,{"nota":"5"},"",""],[3,{"nota":"5"},"Aprobado",""]]},{"tipo":"completa","enunciado":"Tres caminos posibles.","codigo":"t = 15\nif t > 25:\n    print(\"calor\")\n___ t > 10:\n    print(\"templado\")\nelse:\n    print(\"frío\")","solucion":["elif"],"trampas":["else","else if","case"],"salida":"templado","explica":"elif significa \"si no, si...\".","entradas":[],"traza":[[1,{"t":"15"},"",""],[2,{"t":"15"},"",""],[4,{"t":"15"},"",""],[5,{"t":"15"},"templado",""]]},{"tipo":"completa","enunciado":"Usa la sentencia Según de Python.","codigo":"dia = 2\n___ dia:\n    ___ 1:\n        print(\"lunes\")\n    case 2:\n        print(\"martes\")\n    case _:\n        print(\"otro\")","solucion":["match","case"],"trampas":["switch","if","elif"],"salida":"martes","explica":"match evalúa la variable y case compara; case _ es el de por defecto.","entradas":[],"traza":[[1,{"dia":"2"},"",""],[2,{"dia":"2"},"",""],[3,{"dia":"2"},"",""],[5,{"dia":"2"},"",""],[6,{"dia":"2"},"martes",""]]},{"tipo":"ordena","enunciado":"Di si el número es positivo, negativo o cero.","codigo":"","solucion":["n = int(input())","if n > 0:","    print(\"positivo\")","elif n < 0:","    print(\"negativo\")","else:","    print(\"cero\")"],"trampas":[],"salida":"negativo","explica":"El orden siempre es if, elif y por último else.","entradas":["-2"],"libres":[],"casos":[[["3"],"positivo"],[["0"],"cero"]],"traza":[[1,{"n":"-2"},"",""],[2,{"n":"-2"},"",""],[4,{"n":"-2"},"",""],[5,{"n":"-2"},"negativo",""]]},{"tipo":"ordena","enunciado":"Ejercicio 1: diferencia de edades.","codigo":"","solucion":["a = int(input())","b = int(input())","d = abs(a - b)","if d == 0:","    print(\"Misma edad\")","else:","    print(d)"],"trampas":[],"salida":"4","explica":"abs() hace que la diferencia nunca salga negativa.","entradas":["15","19"],"libres":[[0,1]],"casos":[[["8","8"],"Misma edad"]],"traza":[[1,{"a":"15"},"",""],[2,{"a":"15","b":"19"},"",""],[3,{"a":"15","b":"19","d":"4"},"",""],[4,{"a":"15","b":"19","d":"4"},"",""],[7,{"a":"15","b":"19","d":"4"},"4",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 2\nmatch n:\n    case 1:\n        print(\"uno\")\n    case _:\n        print(\"otro\")","solucion":["otro"],"trampas":["uno","2","Nada"],"salida":"otro","explica":"El guion bajo _ captura lo que no coincide.","entradas":[],"traza":[[1,{"n":"2"},"",""],[2,{"n":"2"},"",""],[3,{"n":"2"},"",""],[5,{"n":"2"},"",""],[6,{"n":"2"},"otro",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"edad = 16\nif edad >= 18:\n    print(\"Puede\")\nprint(\"Fin\")","solucion":["Fin"],"trampas":["Puede Fin","Puede","Nada"],"salida":"Fin","explica":"El print sin sangría se ejecuta siempre.","entradas":[],"traza":[[1,{"edad":"16"},"",""],[2,{"edad":"16"},"",""],[4,{"edad":"16"},"Fin",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 12\nif n > 5 and n < 10:\n    print(\"dentro\")\nelse:\n    print(\"fuera\")","solucion":["fuera"],"trampas":["dentro","dentro fuera","Nada"],"salida":"fuera","explica":"and pide que ambas sean verdaderas y 12 < 10 es falso.","entradas":[],"traza":[[1,{"n":"12"},"",""],[2,{"n":"12"},"",""],[5,{"n":"12"},"fuera",""]]}]},{"nombre":"Bucle while","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1","solucion":["0 1 2"],"trampas":["1 2 3","0 1 2 3","Infinito"],"salida":"0 1 2","explica":"Repite mientras i < 3; cuando i vale 3 ya no entra.","entradas":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0"},"",""],[3,{"i":"0"},"0",""],[4,{"i":"1"},"0",""],[2,{"i":"1"},"0",""],[3,{"i":"1"},"0\n1",""],[4,{"i":"2"},"0\n1",""],[2,{"i":"2"},"0\n1",""],[3,{"i":"2"},"0\n1\n2",""],[4,{"i":"3"},"0\n1\n2",""],[2,{"i":"3"},"0\n1\n2",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 10\nwhile n > 20:\n    n = n + 1\nprint(n)","solucion":["10"],"trampas":["20","21","Infinito"],"salida":"10","explica":"La condición es falsa desde el principio: no entra ni una vez.","entradas":[],"traza":[[1,{"n":"10"},"",""],[2,{"n":"10"},"",""],[4,{"n":"10"},"10",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"n = 1\nwhile True:\n    n = n * 2\n    if n > 5:\n        break\nprint(n)","solucion":["8"],"trampas":["6","4","Infinito"],"salida":"8","explica":"2, 4, 8... con 8 > 5 se ejecuta break.","entradas":[],"traza":[[1,{"n":"1"},"",""],[2,{"n":"1"},"",""],[3,{"n":"2"},"",""],[4,{"n":"2"},"",""],[2,{"n":"2"},"",""],[3,{"n":"4"},"",""],[4,{"n":"4"},"",""],[2,{"n":"4"},"",""],[3,{"n":"8"},"",""],[4,{"n":"8"},"",""],[5,{"n":"8"},"",""],[6,{"n":"8"},"8",""]]},{"tipo":"completa","enunciado":"Evita el bucle infinito.","codigo":"i = 3\nwhile i > 0:\n    print(i)\n    i = i ___ 1","solucion":["-"],"trampas":["+","*","=="],"salida":"3 2 1","explica":"Algo dentro del bucle tiene que hacer falsa la condición.","entradas":[],"traza":[[1,{"i":"3"},"",""],[2,{"i":"3"},"",""],[3,{"i":"3"},"3",""],[4,{"i":"2"},"3",""],[2,{"i":"2"},"3",""],[3,{"i":"2"},"3\n2",""],[4,{"i":"1"},"3\n2",""],[2,{"i":"1"},"3\n2",""],[3,{"i":"1"},"3\n2\n1",""],[4,{"i":"0"},"3\n2\n1",""],[2,{"i":"0"},"3\n2\n1",""]]},{"tipo":"completa","enunciado":"Simula un Repetir-Hasta.","codigo":"while ___:\n    x = int(input())\n    if x > 0:\n        ___\nprint(x)","solucion":["True","break"],"trampas":["False","stop","0"],"salida":"7","explica":"Python no tiene do-while: se usa while True + break.","entradas":["-1","7"],"traza":[[1,{},"",""],[2,{"x":"-1"},"",""],[3,{"x":"-1"},"",""],[1,{"x":"-1"},"",""],[2,{"x":"7"},"",""],[3,{"x":"7"},"",""],[4,{"x":"7"},"",""],[5,{"x":"7"},"7",""]]},{"tipo":"completa","enunciado":"Pide contraseña hasta que tenga 8 caracteres (ej. 6).","codigo":"clave = input()\nwhile ___(clave) ___ 8:\n    print(\"corta\")\n    clave = input()\nprint(\"válida\")","solucion":["len","<"],"trampas":["int",">","max"],"salida":"corta válida","explica":"len() cuenta los caracteres y se repite mientras sean menos de 8.","entradas":["hola","supersecreta"],"traza":[[1,{"clave":"'hola'"},"",""],[2,{"clave":"'hola'"},"",""],[3,{"clave":"'hola'"},"corta",""],[4,{"clave":"'supersecreta'"},"corta",""],[2,{"clave":"'supersecreta'"},"corta",""],[5,{"clave":"'supersecreta'"},"corta\nválida",""]]},{"tipo":"ordena","enunciado":"Cuenta atrás y ¡despegue!","codigo":"","solucion":["n = 3","while n > 0:","    print(n)","    n = n - 1","print(\"Ya\")"],"trampas":[],"salida":"3 2 1 Ya","explica":"Lo que no está sangrado se ejecuta al salir del bucle.","entradas":[],"libres":[],"casos":[],"traza":[[1,{"n":"3"},"",""],[2,{"n":"3"},"",""],[3,{"n":"3"},"3",""],[4,{"n":"2"},"3",""],[2,{"n":"2"},"3",""],[3,{"n":"2"},"3\n2",""],[4,{"n":"1"},"3\n2",""],[2,{"n":"1"},"3\n2",""],[3,{"n":"1"},"3\n2\n1",""],[4,{"n":"0"},"3\n2\n1",""],[2,{"n":"0"},"3\n2\n1",""],[5,{"n":"0"},"3\n2\n1\nYa",""]]},{"tipo":"ordena","enunciado":"Ejercicio 3: el número más grande (acaba con 0).","codigo":"","solucion":["mayor = 0","n = int(input())","while n != 0:","    mayor = max(mayor, n)","    n = int(input())","print(mayor)"],"trampas":[],"salida":"9","explica":"max() se queda con el mayor visto hasta ahora.","entradas":["4","9","2","0"],"libres":[[0,1]],"casos":[[["9","4","0"],"9"]],"traza":[[1,{"mayor":"0"},"",""],[2,{"mayor":"0","n":"4"},"",""],[3,{"mayor":"0","n":"4"},"",""],[4,{"mayor":"4","n":"4"},"",""],[5,{"mayor":"4","n":"9"},"",""],[3,{"mayor":"4","n":"9"},"",""],[4,{"mayor":"9","n":"9"},"",""],[5,{"mayor":"9","n":"2"},"",""],[3,{"mayor":"9","n":"2"},"",""],[4,{"mayor":"9","n":"2"},"",""],[5,{"mayor":"9","n":"0"},"",""],[3,{"mayor":"9","n":"0"},"",""],[6,{"mayor":"9","n":"0"},"9",""]]},{"tipo":"ordena","enunciado":"Ejercicio 4: raíz cuadrada segura.","codigo":"","solucion":["import math","n = float(input())","while n < 0:","    print(\"Error\")","    n = float(input())","print(math.sqrt(n))"],"trampas":[],"salida":"Error 4.0","explica":"Se repite la petición mientras el número sea negativo.","entradas":["-4","16"],"libres":[[0,1]],"casos":[],"traza":[[1,{},"",""],[2,{"n":"-4.0"},"",""],[3,{"n":"-4.0"},"",""],[4,{"n":"-4.0"},"Error",""],[5,{"n":"16.0"},"Error",""],[3,{"n":"16.0"},"Error",""],[6,{"n":"16.0"},"Error\n4.0",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"s = 0\nn = 4\nwhile n > 0:\n    s = s + n\n    n = n - 2\nprint(s)","solucion":["6"],"trampas":["10","4","0"],"salida":"6","explica":"Suma 4 y luego 2. Con n = 0 sale del bucle.","entradas":[],"traza":[[1,{"s":"0"},"",""],[2,{"s":"0","n":"4"},"",""],[3,{"s":"0","n":"4"},"",""],[4,{"s":"4","n":"4"},"",""],[5,{"s":"4","n":"2"},"",""],[3,{"s":"4","n":"2"},"",""],[4,{"s":"6","n":"2"},"",""],[5,{"s":"6","n":"0"},"",""],[3,{"s":"6","n":"0"},"",""],[6,{"s":"6","n":"0"},"6",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"i = 5\nwhile i > 0:\n    print(i)\n    i = i - 2","solucion":["5 3 1"],"trampas":["5 4 3 2 1","5 3 1 -1","Infinito"],"salida":"5 3 1","explica":"Baja de 2 en 2 y para cuando i deja de ser mayor que 0.","entradas":[],"traza":[[1,{"i":"5"},"",""],[2,{"i":"5"},"",""],[3,{"i":"5"},"5",""],[4,{"i":"3"},"5",""],[2,{"i":"3"},"5",""],[3,{"i":"3"},"5\n3",""],[4,{"i":"1"},"5\n3",""],[2,{"i":"1"},"5\n3",""],[3,{"i":"1"},"5\n3\n1",""],[4,{"i":"-1"},"5\n3\n1",""],[2,{"i":"-1"},"5\n3\n1",""]]},{"tipo":"completa","enunciado":"Pide números hasta que escriban 0.","codigo":"n = int(input())\n___ n != 0:\n    print(n)\n    n = int(input())","solucion":["while"],"trampas":["if","for","match"],"salida":"3 8","explica":"while repite; if solo lo haría una vez.","entradas":["3","8","0"],"traza":[[1,{"n":"3"},"",""],[2,{"n":"3"},"",""],[3,{"n":"3"},"3",""],[4,{"n":"8"},"3",""],[2,{"n":"8"},"3",""],[3,{"n":"8"},"3\n8",""],[4,{"n":"0"},"3\n8",""],[2,{"n":"0"},"3\n8",""]]}]},{"nombre":"For y listas","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"for i in range(3):\n    print(i)","solucion":["0 1 2"],"trampas":["1 2 3","0 1 2 3","3"],"salida":"0 1 2","explica":"range(3) empieza en 0 y el 3 nunca se incluye.","entradas":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0"},"0",""],[1,{"i":"1"},"0",""],[2,{"i":"1"},"0\n1",""],[1,{"i":"2"},"0\n1",""],[2,{"i":"2"},"0\n1\n2",""],[1,{"i":"2"},"0\n1\n2",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"for i in range(2, 9, 3):\n    print(i)","solucion":["2 5 8"],"trampas":["2 3 4","3 6 9","2 9 3"],"salida":"2 5 8","explica":"range(inicio, fin, paso): de 3 en 3 desde el 2.","entradas":[],"traza":[[1,{"i":"2"},"",""],[2,{"i":"2"},"2",""],[1,{"i":"5"},"2",""],[2,{"i":"5"},"2\n5",""],[1,{"i":"8"},"2\n5",""],[2,{"i":"8"},"2\n5\n8",""],[1,{"i":"8"},"2\n5\n8",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"notas = [4, 7, 9]\nprint(notas[1])","solucion":["7"],"trampas":["4","9","1"],"salida":"7","explica":"Los índices empiezan en 0.","entradas":[],"traza":[[1,{"notas":"[4, 7, 9]"},"",""],[2,{"notas":"[4, 7, 9]"},"7",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"m = [[1, 2], [3, 4]]\nprint(m[1][0])","solucion":["3"],"trampas":["2","1","4"],"salida":"3","explica":"matriz[fila][columna]: fila 1, columna 0.","entradas":[],"traza":[[1,{"m":"[[1, 2], [3, 4]]"},"",""],[2,{"m":"[[1, 2], [3, 4]]"},"3",""]]},{"tipo":"completa","enunciado":"Muestra del 1 al 4.","codigo":"for i in ___(1, ___):\n    print(i)","solucion":["range","5"],"trampas":["len","4","list"],"salida":"1 2 3 4","explica":"El fin no se incluye, así que para llegar al 4 hay que poner 5.","entradas":[],"traza":[[1,{"i":"1"},"",""],[2,{"i":"1"},"1",""],[1,{"i":"2"},"1",""],[2,{"i":"2"},"1\n2",""],[1,{"i":"3"},"1\n2",""],[2,{"i":"3"},"1\n2\n3",""],[1,{"i":"4"},"1\n2\n3",""],[2,{"i":"4"},"1\n2\n3\n4",""],[1,{"i":"4"},"1\n2\n3\n4",""]]},{"tipo":"completa","enunciado":"Recorre la lista.","codigo":"frutas = [\"kiwi\", \"pera\"]\n___ f ___ frutas:\n    print(f)","solucion":["for","in"],"trampas":["while","of","if"],"salida":"kiwi pera","explica":"for recorre una secuencia elemento a elemento.","entradas":[],"traza":[[1,{"frutas":"['kiwi', 'pera']"},"",""],[2,{"frutas":"['kiwi', 'pera']","f":"'kiwi'"},"",""],[3,{"frutas":"['kiwi', 'pera']","f":"'kiwi'"},"kiwi",""],[2,{"frutas":"['kiwi', 'pera']","f":"'pera'"},"kiwi",""],[3,{"frutas":"['kiwi', 'pera']","f":"'pera'"},"kiwi\npera",""],[2,{"frutas":"['kiwi', 'pera']","f":"'pera'"},"kiwi\npera",""]]},{"tipo":"completa","enunciado":"Accede al 6 de la matriz.","codigo":"m = [[1, 2, 3],\n     [4, 5, 6]]\nprint(m[___][___])","solucion":["1","2"],"trampas":["0","3","6"],"salida":"6","explica":"Segunda fila (1), tercera columna (2).","entradas":[],"traza":[[1,{},"",""],[2,{},"",""],[1,{"m":"[[1, 2, 3], [4, 5, 6]]"},"",""],[3,{"m":"[[1, 2, 3], [4, 5, 6]]"},"6",""]]},{"tipo":"ordena","enunciado":"Suma todos los números de la lista.","codigo":"","solucion":["nums = [2, 5, 8]","total = 0","for n in nums:","    total = total + n","print(total)"],"trampas":[],"salida":"15","explica":"El acumulador se crea antes del bucle y se muestra después.","entradas":[],"libres":[[0,1]],"casos":[],"traza":[[1,{"nums":"[2, 5, 8]"},"",""],[2,{"nums":"[2, 5, 8]","total":"0"},"",""],[3,{"nums":"[2, 5, 8]","total":"0","n":"2"},"",""],[4,{"nums":"[2, 5, 8]","total":"2","n":"2"},"",""],[3,{"nums":"[2, 5, 8]","total":"2","n":"5"},"",""],[4,{"nums":"[2, 5, 8]","total":"7","n":"5"},"",""],[3,{"nums":"[2, 5, 8]","total":"7","n":"8"},"",""],[4,{"nums":"[2, 5, 8]","total":"15","n":"8"},"",""],[3,{"nums":"[2, 5, 8]","total":"15","n":"8"},"",""],[5,{"nums":"[2, 5, 8]","total":"15","n":"8"},"15",""]]},{"tipo":"ordena","enunciado":"Recorre toda la matriz.","codigo":"","solucion":["m = [[1, 2], [3, 4]]","for fila in m:","    for dato in fila:","        print(dato)"],"trampas":[],"salida":"1 2 3 4","explica":"Dos for anidados: uno para filas y otro para columnas.","entradas":[],"libres":[],"casos":[],"traza":[[1,{"m":"[[1, 2], [3, 4]]"},"",""],[2,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]"},"",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]","dato":"1"},"",""],[4,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]","dato":"1"},"1",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]","dato":"2"},"1",""],[4,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]","dato":"2"},"1\n2",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[1, 2]","dato":"2"},"1\n2",""],[2,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"2"},"1\n2",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"3"},"1\n2",""],[4,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"3"},"1\n2\n3",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"4"},"1\n2\n3",""],[4,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"4"},"1\n2\n3\n4",""],[3,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"4"},"1\n2\n3\n4",""],[2,{"m":"[[1, 2], [3, 4]]","fila":"[3, 4]","dato":"4"},"1\n2\n3\n4",""]]},{"tipo":"ordena","enunciado":"Ejercicio 2: notas redondeadas (2 notas).","codigo":"","solucion":["for i in range(2):","    nota = float(input())","    if round(nota) >= 5:","        print(\"Aprobado\")","    else:","        print(\"Suspenso\")"],"trampas":[],"salida":"Aprobado Suspenso","explica":"round() redondea antes de comparar.","entradas":["4.6","4.2"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","nota":"4.6"},"",""],[3,{"i":"0","nota":"4.6"},"",""],[4,{"i":"0","nota":"4.6"},"Aprobado",""],[1,{"i":"1","nota":"4.6"},"Aprobado",""],[2,{"i":"1","nota":"4.2"},"Aprobado",""],[3,{"i":"1","nota":"4.2"},"Aprobado",""],[6,{"i":"1","nota":"4.2"},"Aprobado\nSuspenso",""],[1,{"i":"1","nota":"4.2"},"Aprobado\nSuspenso",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"for letra in \"SMR\":\n    print(letra)","solucion":["S M R"],"trampas":["SMR","0 1 2","letra"],"salida":"S M R","explica":"for también recorre un texto, carácter a carácter.","entradas":[],"traza":[[1,{"letra":"'S'"},"",""],[2,{"letra":"'S'"},"S",""],[1,{"letra":"'M'"},"S",""],[2,{"letra":"'M'"},"S\nM",""],[1,{"letra":"'R'"},"S\nM",""],[2,{"letra":"'R'"},"S\nM\nR",""],[1,{"letra":"'R'"},"S\nM\nR",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)","solucion":["6"],"trampas":["10","3","1 3 6"],"salida":"6","explica":"Suma 1 + 2 + 3 y muestra al final.","entradas":[],"traza":[[1,{"total":"0"},"",""],[2,{"total":"0","i":"1"},"",""],[3,{"total":"1","i":"1"},"",""],[2,{"total":"1","i":"2"},"",""],[3,{"total":"3","i":"2"},"",""],[2,{"total":"3","i":"3"},"",""],[3,{"total":"6","i":"3"},"",""],[2,{"total":"6","i":"3"},"",""],[4,{"total":"6","i":"3"},"6",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"m = [[5, 6], [7, 8]]\nfor fila in m:\n    print(fila[1])","solucion":["6 8"],"trampas":["5 7","7 8","6"],"salida":"6 8","explica":"De cada fila se coge la columna 1.","entradas":[],"traza":[[1,{"m":"[[5, 6], [7, 8]]"},"",""],[2,{"m":"[[5, 6], [7, 8]]","fila":"[5, 6]"},"",""],[3,{"m":"[[5, 6], [7, 8]]","fila":"[5, 6]"},"6",""],[2,{"m":"[[5, 6], [7, 8]]","fila":"[7, 8]"},"6",""],[3,{"m":"[[5, 6], [7, 8]]","fila":"[7, 8]"},"6\n8",""],[2,{"m":"[[5, 6], [7, 8]]","fila":"[7, 8]"},"6\n8",""]]}]},{"nombre":"Matemáticas","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(abs(-12))","solucion":["12"],"trampas":["-12","0","Error"],"salida":"12","explica":"abs() da el valor absoluto.","entradas":[],"traza":[[1,{},"12",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(round(3.14159, 2))","solucion":["3.14"],"trampas":["3","3.1","3.15"],"salida":"3.14","explica":"El segundo número de round() son los decimales.","entradas":[],"traza":[[1,{},"3.14",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(max(3, 11, 7))","solucion":["11"],"trampas":["3","7","21"],"salida":"11","explica":"max() devuelve el mayor.","entradas":[],"traza":[[1,{},"11",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(min(3, -11, 7))","solucion":["-11"],"trampas":["3","7","11"],"salida":"-11","explica":"min() devuelve el menor.","entradas":[],"traza":[[1,{},"-11",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(pow(2, 5))","solucion":["32"],"trampas":["10","25","7"],"salida":"32","explica":"pow(base, exponente): 2 elevado a 5.","entradas":[],"traza":[[1,{},"32",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"import math\nprint(math.sqrt(49))","solucion":["7.0"],"trampas":["7","24.5","2401"],"salida":"7.0","explica":"math.sqrt() siempre devuelve un float.","entradas":[],"traza":[[1,{},"",""],[2,{},"7.0",""]]},{"tipo":"completa","enunciado":"Raíz cuadrada de 81.","codigo":"___ math\nprint(math.___(81))","solucion":["import","sqrt"],"trampas":["from","raiz","pow"],"salida":"9.0","explica":"Primero import math y luego math.sqrt().","entradas":[],"traza":[[1,{},"",""],[2,{},"9.0",""]]},{"tipo":"completa","enunciado":"Ejercicio 5: ¿es un número grande?","codigo":"r = ___(5, 3)\nif r ___ 100:\n    print(\"Es un número grande\")\nelse:\n    print(r)","solucion":["pow",">"],"trampas":["abs","<","min"],"salida":"Es un número grande","explica":"5 al cubo son 125, mayor que 100.","entradas":[],"traza":[[1,{"r":"125"},"",""],[2,{"r":"125"},"",""],[3,{"r":"125"},"Es un número grande",""]]},{"tipo":"completa","enunciado":"Diferencia siempre positiva.","codigo":"print(___(3 - 10))","solucion":["abs"],"trampas":["round","max","int"],"salida":"7","explica":"abs(-7) es 7.","entradas":[],"traza":[[1,{},"7",""]]},{"tipo":"completa","enunciado":"Muestra π con dos decimales.","codigo":"import math\nprint(___(math.___, 2))","solucion":["round","pi"],"trampas":["abs","PI","sqrt"],"salida":"3.14","explica":"math.pi vale 3.14159...","entradas":[],"traza":[[1,{},"",""],[2,{},"3.14",""]]},{"tipo":"ordena","enunciado":"Muestra la mayor y la menor nota.","codigo":"","solucion":["a = float(input())","b = float(input())","print(max(a, b))","print(min(a, b))"],"trampas":[],"salida":"8.0 3.0","explica":"Se leen las dos antes de compararlas.","entradas":["3","8"],"libres":[[0,1]],"casos":[],"traza":[[1,{"a":"3.0"},"",""],[2,{"a":"3.0","b":"8.0"},"",""],[3,{"a":"3.0","b":"8.0"},"8.0",""],[4,{"a":"3.0","b":"8.0"},"8.0\n3.0",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"import math\nprint(math.sin(0))","solucion":["0.0"],"trampas":["1.0","0","3.14"],"salida":"0.0","explica":"math.sin() es una razón trigonométrica del módulo math.","entradas":[],"traza":[[1,{},"",""],[2,{},"0.0",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"import math\nprint(math.cos(0))","solucion":["1.0"],"trampas":["0.0","0","3.14"],"salida":"1.0","explica":"math.cos() es una razón trigonométrica del módulo math.","entradas":[],"traza":[[1,{},"",""],[2,{},"1.0",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(abs(3 - 8) + max(1, 4))","solucion":["9"],"trampas":["-1","1","8"],"salida":"9","explica":"abs(-5) es 5 y max(1, 4) es 4.","entradas":[],"traza":[[1,{},"9",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(round(7.5), round(2.4))","solucion":["8 2"],"trampas":["7 2","8 3","7.5 2.4"],"salida":"8 2","explica":"round() sin decimales da un entero.","entradas":[],"traza":[[1,{},"8 2",""]]},{"tipo":"completa","enunciado":"La nota más baja.","codigo":"print(___(7, 3, 9))","solucion":["min"],"trampas":["max","abs","len"],"salida":"3","explica":"min() devuelve el menor.","entradas":[],"traza":[[1,{},"3",""]]}]},{"nombre":"Cadenas","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(len(\"Python 3\"))","solucion":["8"],"trampas":["7","6","9"],"salida":"8","explica":"El espacio también cuenta.","entradas":[],"traza":[[1,{},"8",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(\"Hola\".upper())","solucion":["HOLA"],"trampas":["hola","Hola","hOLA"],"salida":"HOLA","explica":".upper() pasa a MAYÚSCULAS.","entradas":[],"traza":[[1,{},"HOLA",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"t = \"abc\"\nt.upper()\nprint(t)","solucion":["abc"],"trampas":["ABC","Abc","Error"],"salida":"abc","explica":"Las cadenas son inmutables: hay que guardar lo que devuelve el método.","entradas":[],"traza":[[1,{"t":"'abc'"},"",""],[2,{"t":"'abc'"},"",""],[3,{"t":"'abc'"},"abc",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(\"a b c\".split())","solucion":["['a', 'b', 'c']"],"trampas":["abc","['abc']","3"],"salida":"['a', 'b', 'c']","explica":".split() divide el texto en una lista.","entradas":[],"traza":[[1,{},"['a', 'b', 'c']",""]]},{"tipo":"completa","enunciado":"Ejercicio 7: gritar o susurrar.","codigo":"for p in [\"Teclado\", \"Sol\"]:\n    if len(p) > 5:\n        print(p.___())\n    else:\n        print(p.___())","solucion":["upper","lower"],"trampas":["strip","split","len"],"salida":"TECLADO sol","explica":"Más de 5 letras: mayúsculas; si no, minúsculas.","entradas":[],"traza":[[1,{"p":"'Teclado'"},"",""],[2,{"p":"'Teclado'"},"",""],[3,{"p":"'Teclado'"},"TECLADO",""],[1,{"p":"'Sol'"},"TECLADO",""],[2,{"p":"'Sol'"},"TECLADO",""],[5,{"p":"'Sol'"},"TECLADO\nsol",""],[1,{"p":"'Sol'"},"TECLADO\nsol",""]]},{"tipo":"completa","enunciado":"Ejercicio 8: limpia y saluda.","codigo":"n = \"  ANA  \".___()\nif n.___() == \"ana\":\n    print(\"¡Hola Ana!\")","solucion":["strip","lower"],"trampas":["upper","split","len"],"salida":"¡Hola Ana!","explica":".strip() quita espacios y .lower() permite comparar sin mayúsculas.","entradas":[],"traza":[[1,{"n":"'ANA'"},"",""],[2,{"n":"'ANA'"},"",""],[3,{"n":"'ANA'"},"¡Hola Ana!",""]]},{"tipo":"completa","enunciado":"Ejercicio 9: censura la palabra.","codigo":"f = \"eres tonto\"\nprint(f.___(\"tonto\", \"___\"))","solucion":["replace","****"],"trampas":["split","tonto","strip"],"salida":"eres ****","explica":".replace(a, b) cambia a por b.","entradas":[],"traza":[[1,{"f":"'eres tonto'"},"",""],[2,{"f":"'eres tonto'"},"eres ****",""]]},{"tipo":"ordena","enunciado":"Ejercicio 9 completo (termina con \"salir\").","codigo":"","solucion":["f = input()","while f != \"salir\":","    f = f.replace(\"tonto\", \"****\")","    print(f)","    f = input()"],"trampas":[],"salida":"hola ****","explica":"Se vuelve a pedir la frase al final de cada vuelta.","entradas":["hola tonto","salir"],"libres":[],"casos":[],"traza":[[1,{"f":"'hola tonto'"},"",""],[2,{"f":"'hola tonto'"},"",""],[3,{"f":"'hola ****'"},"",""],[4,{"f":"'hola ****'"},"hola ****",""],[5,{"f":"'salir'"},"hola ****",""],[2,{"f":"'salir'"},"hola ****",""]]},{"tipo":"ordena","enunciado":"Ejercicio 10: ¿frase larga o corta?","codigo":"","solucion":["frase = input()","palabras = frase.split()","if len(palabras) > 4:","    print(\"Frase larga\")","else:","    print(\"Frase corta\")"],"trampas":[],"salida":"Frase corta","explica":"split() separa en palabras y len() las cuenta.","entradas":["me gusta python"],"libres":[],"casos":[],"traza":[[1,{"frase":"'me gusta python'"},"",""],[2,{"frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"",""],[3,{"frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"",""],[6,{"frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"Frase corta",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"print(\"banana\".replace(\"a\", \"o\"))","solucion":["bonono"],"trampas":["bonana","banana","bnn"],"salida":"bonono","explica":".replace() cambia TODAS las apariciones.","entradas":[],"traza":[[1,{},"bonono",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"t = \"  Hola  \"\nprint(len(t.strip()))","solucion":["4"],"trampas":["8","6","2"],"salida":"4","explica":"strip() quita los espacios antes de contar.","entradas":[],"traza":[[1,{"t":"'  Hola  '"},"",""],[2,{"t":"'  Hola  '"},"4",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"f = \"uno dos tres\"\nprint(len(f.split()))","solucion":["3"],"trampas":["12","2","1"],"salida":"3","explica":"split() da 3 palabras.","entradas":[],"traza":[[1,{"f":"'uno dos tres'"},"",""],[2,{"f":"'uno dos tres'"},"3",""]]},{"tipo":"completa","enunciado":"Escribe en minúsculas.","codigo":"print(\"PYTHON\".___())","solucion":["lower"],"trampas":["upper","strip","split"],"salida":"python","explica":".lower() pasa todo a minúsculas.","entradas":[],"traza":[[1,{},"python",""]]}]},{"nombre":"Funciones","preguntas":[{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def doble(n):\n    return n * 2\n\nprint(doble(6))","solucion":["12"],"trampas":["6","66","n * 2"],"salida":"12","explica":"return devuelve el resultado al sitio donde se llamó.","entradas":[],"traza":[[1,{},"",""],[4,{"n":"6"},"","doble"],[2,{"n":"6"},"","doble"],[4,{},"12",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def saluda():\n    print(\"hey\")\n\nsaluda()\nsaluda()","solucion":["hey hey"],"trampas":["hey","Nada","saluda"],"salida":"hey hey","explica":"Un procedimiento se ejecuta cada vez que lo llamas.","entradas":[],"traza":[[1,{},"",""],[4,{},"","saluda"],[2,{},"hey","saluda"],[4,{},"hey",""],[5,{},"hey","saluda"],[2,{},"hey\nhey","saluda"],[5,{},"hey\nhey",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def resta(a, b):\n    return a - b\n\nprint(resta(2, 10))","solucion":["-8"],"trampas":["8","12","210"],"salida":"-8","explica":"Los argumentos entran en el orden de los parámetros.","entradas":[],"traza":[[1,{},"",""],[4,{"a":"2","b":"10"},"","resta"],[2,{"a":"2","b":"10"},"","resta"],[4,{},"-8",""]]},{"tipo":"completa","enunciado":"Define una función que sume.","codigo":"___ suma(a, b):\n    ___ a + b\n\nprint(suma(2, 3))","solucion":["def","return"],"trampas":["func","print","function"],"salida":"5","explica":"def declara y return devuelve.","entradas":[],"traza":[[1,{},"",""],[4,{"a":"2","b":"3"},"","suma"],[2,{"a":"2","b":"3"},"","suma"],[4,{},"5",""]]},{"tipo":"completa","enunciado":"Llama a la función.","codigo":"def area(lado):\n    return lado * lado\n\nprint(___(___))","solucion":["area","4"],"trampas":["lado","def","16"],"salida":"16","explica":"Se llama por su nombre con un argumento.","entradas":[],"traza":[[1,{},"",""],[4,{"lado":"4"},"","area"],[2,{"lado":"4"},"","area"],[4,{},"16",""]]},{"tipo":"ordena","enunciado":"Un procedimiento que saluda.","codigo":"","solucion":["def saludar(nombre):","    print(\"Hola \" + nombre)","saludar(\"Sam\")"],"trampas":[],"salida":"Hola Sam","explica":"La función se define ANTES de llamarla.","entradas":[],"libres":[],"casos":[],"traza":[[1,{},"",""],[3,{"nombre":"'Sam'"},"","saludar"],[2,{"nombre":"'Sam'"},"Hola Sam","saludar"],[3,{},"Hola Sam",""]]},{"tipo":"ordena","enunciado":"Función que dice si es mayor de edad.","codigo":"","solucion":["def mayor(edad):","    if edad >= 18:","        return \"Sí\"","    return \"No\"","print(mayor(20))"],"trampas":[],"salida":"Sí","explica":"return corta la función en ese punto.","entradas":[],"libres":[],"casos":[],"traza":[[1,{},"",""],[5,{"edad":"20"},"","mayor"],[2,{"edad":"20"},"","mayor"],[3,{"edad":"20"},"","mayor"],[5,{},"Sí",""]]},{"tipo":"ordena","enunciado":"Media de dos notas.","codigo":"","solucion":["def media(a, b):","    s = a + b","    return s / 2","m = media(4, 8)","print(m)"],"trampas":[],"salida":"6.0","explica":"Guarda el valor devuelto en una variable para usarlo.","entradas":[],"libres":[],"casos":[],"traza":[[1,{},"",""],[4,{"a":"4","b":"8"},"","media"],[2,{"a":"4","b":"8","s":"12"},"","media"],[3,{"a":"4","b":"8","s":"12"},"","media"],[4,{"m":"6.0"},"",""],[5,{"m":"6.0"},"6.0",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def g(n):\n    return n + 1\n\nprint(g(g(g(0))))","solucion":["3"],"trampas":["1","0","111"],"salida":"3","explica":"Se resuelve de dentro hacia fuera.","entradas":[],"traza":[[1,{},"",""],[4,{"n":"0"},"","g"],[2,{"n":"0"},"","g"],[4,{"n":"1"},"","g"],[2,{"n":"1"},"","g"],[4,{"n":"2"},"","g"],[2,{"n":"2"},"","g"],[4,{},"3",""]]},{"tipo":"teoria","enunciado":"Ejecuta instrucciones pero NO devuelve ningún valor:","codigo":"","solucion":["Procedimiento"],"trampas":["Función","Bucle","Matriz"],"salida":"","explica":"Un procedimiento no lleva return.","entradas":[]},{"tipo":"teoria","enunciado":"Procesa datos y devuelve un resultado con return:","codigo":"","solucion":["Función"],"trampas":["Procedimiento","Condicional","Variable"],"salida":"","explica":"Así puedes guardar el resultado y operar con él.","entradas":[]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def cuadrado(n):\n    return n * n\n\na = cuadrado(3)\nprint(a + 1)","solucion":["10"],"trampas":["9","7","16"],"salida":"10","explica":"La función devuelve 9 y luego se suma 1.","entradas":[],"traza":[[1,{},"",""],[4,{"n":"3"},"","cuadrado"],[2,{"n":"3"},"","cuadrado"],[4,{"a":"9"},"",""],[5,{"a":"9"},"10",""]]},{"tipo":"imprime","enunciado":"¿Qué sale por pantalla?","codigo":"def saluda(nombre):\n    print(\"Hola\", nombre)\n\nsaluda(\"Ana\")\nsaluda(\"Leo\")","solucion":["Hola Ana Hola Leo"],"trampas":["Hola Leo","Hola nombre","Hola Ana"],"salida":"Hola Ana Hola Leo","explica":"Cada llamada usa su propio argumento.","entradas":[],"traza":[[1,{},"",""],[4,{"nombre":"'Ana'"},"","saluda"],[2,{"nombre":"'Ana'"},"Hola Ana","saluda"],[4,{},"Hola Ana",""],[5,{"nombre":"'Leo'"},"Hola Ana","saluda"],[2,{"nombre":"'Leo'"},"Hola Ana\nHola Leo","saluda"],[5,{},"Hola Ana\nHola Leo",""]]},{"tipo":"completa","enunciado":"Devuelve el mayor de dos.","codigo":"def mayor(a, b):\n    ___ ___(a, b)\n\nprint(mayor(4, 9))","solucion":["return","max"],"trampas":["print","min","def"],"salida":"9","explica":"return devuelve y max() elige el mayor.","entradas":[],"traza":[[1,{},"",""],[4,{"a":"4","b":"9"},"","mayor"],[2,{"a":"4","b":"9"},"","mayor"],[4,{},"9",""]]}]},{"nombre":"Los 10 ejercicios","preguntas":[{"tipo":"ordena","enunciado":"Ejercicio 1: diferencia de edades (3 veces).","codigo":"","solucion":["for i in range(3):","    a = int(input())","    b = int(input())","    d = abs(a - b)","    if d == 0:","        print(\"Tienen la misma edad\")","    else:","        print(d)"],"trampas":[],"salida":"4 Tienen la misma edad 5","explica":"abs() evita diferencias negativas.","entradas":["15","19","20","20","30","25"],"libres":[[1,2]],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","a":"15"},"",""],[3,{"i":"0","a":"15","b":"19"},"",""],[4,{"i":"0","a":"15","b":"19","d":"4"},"",""],[5,{"i":"0","a":"15","b":"19","d":"4"},"",""],[8,{"i":"0","a":"15","b":"19","d":"4"},"4",""],[1,{"i":"1","a":"15","b":"19","d":"4"},"4",""],[2,{"i":"1","a":"20","b":"19","d":"4"},"4",""],[3,{"i":"1","a":"20","b":"20","d":"4"},"4",""],[4,{"i":"1","a":"20","b":"20","d":"0"},"4",""],[5,{"i":"1","a":"20","b":"20","d":"0"},"4",""],[6,{"i":"1","a":"20","b":"20","d":"0"},"4\nTienen la misma edad",""],[1,{"i":"2","a":"20","b":"20","d":"0"},"4\nTienen la misma edad",""],[2,{"i":"2","a":"30","b":"20","d":"0"},"4\nTienen la misma edad",""],[3,{"i":"2","a":"30","b":"25","d":"0"},"4\nTienen la misma edad",""],[4,{"i":"2","a":"30","b":"25","d":"5"},"4\nTienen la misma edad",""],[5,{"i":"2","a":"30","b":"25","d":"5"},"4\nTienen la misma edad",""],[8,{"i":"2","a":"30","b":"25","d":"5"},"4\nTienen la misma edad\n5",""],[1,{"i":"2","a":"30","b":"25","d":"5"},"4\nTienen la misma edad\n5",""]]},{"tipo":"ordena","enunciado":"Ejercicio 2: notas redondeadas (4 notas).","codigo":"","solucion":["for i in range(4):","    nota = float(input())","    if round(nota) >= 5:","        print(\"Aprobado\")","    else:","        print(\"Suspenso\")"],"trampas":[],"salida":"Aprobado Suspenso Aprobado Suspenso","explica":"Primero round() y luego se compara con 5.","entradas":["4.6","3.2","7.5","4.4"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","nota":"4.6"},"",""],[3,{"i":"0","nota":"4.6"},"",""],[4,{"i":"0","nota":"4.6"},"Aprobado",""],[1,{"i":"1","nota":"4.6"},"Aprobado",""],[2,{"i":"1","nota":"3.2"},"Aprobado",""],[3,{"i":"1","nota":"3.2"},"Aprobado",""],[6,{"i":"1","nota":"3.2"},"Aprobado\nSuspenso",""],[1,{"i":"2","nota":"3.2"},"Aprobado\nSuspenso",""],[2,{"i":"2","nota":"7.5"},"Aprobado\nSuspenso",""],[3,{"i":"2","nota":"7.5"},"Aprobado\nSuspenso",""],[4,{"i":"2","nota":"7.5"},"Aprobado\nSuspenso\nAprobado",""],[1,{"i":"3","nota":"7.5"},"Aprobado\nSuspenso\nAprobado",""],[2,{"i":"3","nota":"4.4"},"Aprobado\nSuspenso\nAprobado",""],[3,{"i":"3","nota":"4.4"},"Aprobado\nSuspenso\nAprobado",""],[6,{"i":"3","nota":"4.4"},"Aprobado\nSuspenso\nAprobado\nSuspenso",""],[1,{"i":"3","nota":"4.4"},"Aprobado\nSuspenso\nAprobado\nSuspenso",""]]},{"tipo":"ordena","enunciado":"Ejercicio 3: el número más grande.","codigo":"","solucion":["mayor = 0","n = float(input())","while n != 0:","    mayor = max(mayor, n)","    n = float(input())","print(mayor)"],"trampas":[],"salida":"9.0","explica":"max() se queda con el mayor visto.","entradas":["4","9","2","0"],"libres":[[0,1]],"casos":[[["9","4","0"],"9.0"]],"traza":[[1,{"mayor":"0"},"",""],[2,{"mayor":"0","n":"4.0"},"",""],[3,{"mayor":"0","n":"4.0"},"",""],[4,{"mayor":"4.0","n":"4.0"},"",""],[5,{"mayor":"4.0","n":"9.0"},"",""],[3,{"mayor":"4.0","n":"9.0"},"",""],[4,{"mayor":"9.0","n":"9.0"},"",""],[5,{"mayor":"9.0","n":"2.0"},"",""],[3,{"mayor":"9.0","n":"2.0"},"",""],[4,{"mayor":"9.0","n":"2.0"},"",""],[5,{"mayor":"9.0","n":"0.0"},"",""],[3,{"mayor":"9.0","n":"0.0"},"",""],[6,{"mayor":"9.0","n":"0.0"},"9.0",""]]},{"tipo":"ordena","enunciado":"Ejercicio 4: raíz cuadrada segura.","codigo":"","solucion":["import math","n = float(input())","while n < 0:","    print(\"Error, no se puede calcular la raíz de un negativo\")","    n = float(input())","print(math.sqrt(n))"],"trampas":[],"salida":"Error, no se puede calcular la raíz de un negativo 4.0","explica":"Se vuelve a pedir mientras sea negativo.","entradas":["-4","16"],"libres":[[0,1]],"casos":[],"traza":[[1,{},"",""],[2,{"n":"-4.0"},"",""],[3,{"n":"-4.0"},"",""],[4,{"n":"-4.0"},"Error, no se puede calcular la raíz de un negativo",""],[5,{"n":"16.0"},"Error, no se puede calcular la raíz de un negativo",""],[3,{"n":"16.0"},"Error, no se puede calcular la raíz de un negativo",""],[6,{"n":"16.0"},"Error, no se puede calcular la raíz de un negativo\n4.0",""]]},{"tipo":"ordena","enunciado":"Ejercicio 5: calculadora de potencias (3 veces).","codigo":"","solucion":["for i in range(3):","    base = int(input())","    exponente = int(input())","    r = pow(base, exponente)","    if r > 100:","        print(\"Es un número grande\")","    else:","        print(r)"],"trampas":[],"salida":"Es un número grande 8 Es un número grande","explica":"pow(base, exponente) y después se compara con 100.","entradas":["5","3","2","3","10","3"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","base":"5"},"",""],[3,{"i":"0","base":"5","exponente":"3"},"",""],[4,{"i":"0","base":"5","exponente":"3","r":"125"},"",""],[5,{"i":"0","base":"5","exponente":"3","r":"125"},"",""],[6,{"i":"0","base":"5","exponente":"3","r":"125"},"Es un número grande",""],[1,{"i":"1","base":"5","exponente":"3","r":"125"},"Es un número grande",""],[2,{"i":"1","base":"2","exponente":"3","r":"125"},"Es un número grande",""],[3,{"i":"1","base":"2","exponente":"3","r":"125"},"Es un número grande",""],[4,{"i":"1","base":"2","exponente":"3","r":"8"},"Es un número grande",""],[5,{"i":"1","base":"2","exponente":"3","r":"8"},"Es un número grande",""],[8,{"i":"1","base":"2","exponente":"3","r":"8"},"Es un número grande\n8",""],[1,{"i":"2","base":"2","exponente":"3","r":"8"},"Es un número grande\n8",""],[2,{"i":"2","base":"10","exponente":"3","r":"8"},"Es un número grande\n8",""],[3,{"i":"2","base":"10","exponente":"3","r":"8"},"Es un número grande\n8",""],[4,{"i":"2","base":"10","exponente":"3","r":"1000"},"Es un número grande\n8",""],[5,{"i":"2","base":"10","exponente":"3","r":"1000"},"Es un número grande\n8",""],[6,{"i":"2","base":"10","exponente":"3","r":"1000"},"Es un número grande\n8\nEs un número grande",""],[1,{"i":"2","base":"10","exponente":"3","r":"1000"},"Es un número grande\n8\nEs un número grande",""]]},{"tipo":"ordena","enunciado":"Ejercicio 6: contraseña de 8 caracteres.","codigo":"","solucion":["clave = input()","while len(clave) < 8:","    print(\"Contraseña demasiado corta, inténtalo de nuevo\")","    clave = input()","print(\"Contraseña válida\")"],"trampas":[],"salida":"Contraseña demasiado corta, inténtalo de nuevo Contraseña válida","explica":"len() cuenta los caracteres.","entradas":["hola","supersecreta"],"libres":[],"casos":[],"traza":[[1,{"clave":"'hola'"},"",""],[2,{"clave":"'hola'"},"",""],[3,{"clave":"'hola'"},"Contraseña demasiado corta, inténtalo de nuevo",""],[4,{"clave":"'supersecreta'"},"Contraseña demasiado corta, inténtalo de nuevo",""],[2,{"clave":"'supersecreta'"},"Contraseña demasiado corta, inténtalo de nuevo",""],[5,{"clave":"'supersecreta'"},"Contraseña demasiado corta, inténtalo de nuevo\nContraseña válida",""]]},{"tipo":"ordena","enunciado":"Ejercicio 7: gritar o susurrar (3 palabras).","codigo":"","solucion":["for i in range(3):","    palabra = input()","    if len(palabra) > 5:","        print(palabra.upper())","    else:","        print(palabra.lower())"],"trampas":[],"salida":"TECLADO sol PANTALLA","explica":"Más de 5 letras: MAYÚSCULAS.","entradas":["teclado","SOL","Pantalla"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","palabra":"'teclado'"},"",""],[3,{"i":"0","palabra":"'teclado'"},"",""],[4,{"i":"0","palabra":"'teclado'"},"TECLADO",""],[1,{"i":"1","palabra":"'teclado'"},"TECLADO",""],[2,{"i":"1","palabra":"'SOL'"},"TECLADO",""],[3,{"i":"1","palabra":"'SOL'"},"TECLADO",""],[6,{"i":"1","palabra":"'SOL'"},"TECLADO\nsol",""],[1,{"i":"2","palabra":"'SOL'"},"TECLADO\nsol",""],[2,{"i":"2","palabra":"'Pantalla'"},"TECLADO\nsol",""],[3,{"i":"2","palabra":"'Pantalla'"},"TECLADO\nsol",""],[4,{"i":"2","palabra":"'Pantalla'"},"TECLADO\nsol\nPANTALLA",""],[1,{"i":"2","palabra":"'Pantalla'"},"TECLADO\nsol\nPANTALLA",""]]},{"tipo":"ordena","enunciado":"Ejercicio 8: limpiador de nombres (4 nombres).","codigo":"","solucion":["for i in range(4):","    nombre = input().strip()","    if nombre.lower() == \"ana\":","        print(\"¡Hola Ana, qué alegría verte!\")","    else:","        print(\"Bienvenido/a \" + nombre)"],"trampas":[],"salida":"¡Hola Ana, qué alegría verte! Bienvenido/a Leo ¡Hola Ana, qué alegría verte! Bienvenido/a Eva","explica":".strip() limpia y .lower() compara sin mirar mayúsculas.","entradas":["  ANA ","Leo","ana"," Eva"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","nombre":"'ANA'"},"",""],[3,{"i":"0","nombre":"'ANA'"},"",""],[4,{"i":"0","nombre":"'ANA'"},"¡Hola Ana, qué alegría verte!",""],[1,{"i":"1","nombre":"'ANA'"},"¡Hola Ana, qué alegría verte!",""],[2,{"i":"1","nombre":"'Leo'"},"¡Hola Ana, qué alegría verte!",""],[3,{"i":"1","nombre":"'Leo'"},"¡Hola Ana, qué alegría verte!",""],[6,{"i":"1","nombre":"'Leo'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo",""],[1,{"i":"2","nombre":"'Leo'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo",""],[2,{"i":"2","nombre":"'ana'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo",""],[3,{"i":"2","nombre":"'ana'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo",""],[4,{"i":"2","nombre":"'ana'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!",""],[1,{"i":"3","nombre":"'ana'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!",""],[2,{"i":"3","nombre":"'Eva'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!",""],[3,{"i":"3","nombre":"'Eva'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!",""],[6,{"i":"3","nombre":"'Eva'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!\nBienvenido/a Eva",""],[1,{"i":"3","nombre":"'Eva'"},"¡Hola Ana, qué alegría verte!\nBienvenido/a Leo\n¡Hola Ana, qué alegría verte!\nBienvenido/a Eva",""]]},{"tipo":"ordena","enunciado":"Ejercicio 9: censurar una palabra.","codigo":"","solucion":["frase = input()","while frase != \"salir\":","    print(frase.replace(\"tonto\", \"****\"))","    frase = input()"],"trampas":[],"salida":"hola **** adiós","explica":"Se repite hasta que escriban salir.","entradas":["hola tonto","adiós","salir"],"libres":[],"casos":[],"traza":[[1,{"frase":"'hola tonto'"},"",""],[2,{"frase":"'hola tonto'"},"",""],[3,{"frase":"'hola tonto'"},"hola ****",""],[4,{"frase":"'adiós'"},"hola ****",""],[2,{"frase":"'adiós'"},"hola ****",""],[3,{"frase":"'adiós'"},"hola ****\nadiós",""],[4,{"frase":"'salir'"},"hola ****\nadiós",""],[2,{"frase":"'salir'"},"hola ****\nadiós",""]]},{"tipo":"ordena","enunciado":"Ejercicio 10: contar palabras (3 frases).","codigo":"","solucion":["for i in range(3):","    frase = input()","    palabras = frase.split()","    if len(palabras) > 4:","        print(\"Frase larga\")","    else:","        print(\"Frase corta\")"],"trampas":[],"salida":"Frase corta Frase larga Frase corta","explica":"split() separa y len() cuenta.","entradas":["me gusta python","hoy vamos a jugar a cartas","adiós"],"libres":[],"casos":[],"traza":[[1,{"i":"0"},"",""],[2,{"i":"0","frase":"'me gusta python'"},"",""],[3,{"i":"0","frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"",""],[4,{"i":"0","frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"",""],[7,{"i":"0","frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"Frase corta",""],[1,{"i":"1","frase":"'me gusta python'","palabras":"['me', 'gusta', 'python']"},"Frase corta",""],[2,{"i":"1","frase":"'hoy vamos a jugar a cartas'","palabras":"['me', 'gusta', 'python']"},"Frase corta",""],[3,{"i":"1","frase":"'hoy vamos a jugar a cartas'","palabras":"['hoy', 'vamos', 'a', 'jugar', 'a', 'cartas']"},"Frase corta",""],[4,{"i":"1","frase":"'hoy vamos a jugar a cartas'","palabras":"['hoy', 'vamos', 'a', 'jugar', 'a', 'cartas']"},"Frase corta",""],[5,{"i":"1","frase":"'hoy vamos a jugar a cartas'","palabras":"['hoy', 'vamos', 'a', 'jugar', 'a', 'cartas']"},"Frase corta\nFrase larga",""],[1,{"i":"2","frase":"'hoy vamos a jugar a cartas'","palabras":"['hoy', 'vamos', 'a', 'jugar', 'a', 'cartas']"},"Frase corta\nFrase larga",""],[2,{"i":"2","frase":"'adiós'","palabras":"['hoy', 'vamos', 'a', 'jugar', 'a', 'cartas']"},"Frase corta\nFrase larga",""],[3,{"i":"2","frase":"'adiós'","palabras":"['adiós']"},"Frase corta\nFrase larga",""],[4,{"i":"2","frase":"'adiós'","palabras":"['adiós']"},"Frase corta\nFrase larga",""],[7,{"i":"2","frase":"'adiós'","palabras":"['adiós']"},"Frase corta\nFrase larga\nFrase corta",""],[1,{"i":"2","frase":"'adiós'","palabras":"['adiós']"},"Frase corta\nFrase larga\nFrase corta",""]]}]}];
 const ARTE={"colores":{"k":[24,20,37],"w":[250,248,240],"g":[150,146,170],"d":[84,80,108],"r":[232,64,80],"o":[255,146,60],"y":[255,210,70],"v":[84,200,110],"V":[40,134,90],"b":[60,150,240],"B":[44,84,170],"m":[164,96,228],"M":[100,56,160],"p":[255,140,185],"c":[110,224,230],"n":[150,92,62],"s":[255,210,170]},"fondos":{"print":[255,204,120],"upper":[150,200,250],"pow":[130,100,210],"len":[120,200,190],"math":[90,110,190],"max":[190,70,110],"abs":[190,196,220],"while":[250,170,200],"def":[246,190,90],"round":[80,70,140],"int":[150,214,150],"break":[230,130,90],"split":[140,220,230],"else":[240,210,130]},"dibujos":{"print":["....rr..","...rrrr.","..vvvvvv",".vvvvvvv",".vwwvvvv",".vwkvvoo",".vvvvooo","..vvvvoo","..vyyvvv",".vvyyyvv",".vvyyyyv","..vyyyyv","..vvyyvv","...vvvvv","....oo..","...ooo.."],"upper":["....kkkk","....kkkk","....kkkk","....rrrr","..kkkkkk","...sssss","..ssssss","..swksss","..ssssss","..snnnnn","..nnnsss","...sssss","....ssss","..BBBrrr",".BBBBBrr",".BBBBBBr"],"pow":[".......yyyy.....","......yyyy......",".....yyyy.......","....yyyy........","...yyyyy........","..yyyyyyyyyy....",".yyyyyyyyyy.....","......yyyy......",".....yyyy.......","....ooo.........","...ooo..........","..ooo...........",".ooo............",".oo.............",".o..............","................"],"len":["................",".............yy.","............yyyy","...........yyyyy","..........yyykyy",".........yyyyyy.","........yykyyy..",".......yyyyyy...","......yyyyyy....",".....yykyyy.....","....yyyyyy......","...yyyyyy.......","..yykyyy........",".yyyyyy.........",".yyyyy..........","..yyy..........."],"math":["........",".nn.....",".nnnnnnn",".nnnnnnn",".nwwwnnn",".wwkwwnn",".wwkkwwo",".nwwwwoo",".nnnnnno","nnnsssss","nnssnsss","nnsssssn","nnssnsss",".nnsssss","..nnnnnn","...oo..."],"max":["........","........",".r.....r",".yy...yy",".yy..yyy",".yyy.yyy",".yyyyyyy",".yyyyyyy",".yybyyyr",".yyyyyrr",".yyyyyyr",".ooooooo",".yyyyyyy","........","........","........"],"abs":["........","....rrrr","..rrrrrr",".rrrrrrr",".rrrr...",".rrr....",".rrr....",".rrr....",".rrr....",".rrr....",".www....",".www....","........",".y......","..y....y","........"],"while":["........",".....vvv","...vvvvv","..vvvVVV",".vvVV...",".vvV....","vvV.....","vvV.....","vvV.....","vvV.....",".vvV....",".vvvV...","..vvvvvv","...vvvvv",".....vkv","......rr"],"def":[".......r",".......d","..gggggg",".ggggggg",".gkkkkkk","dgkcckkk","dgkcckkk",".gkkkkkk",".ggggggg","..gdwdwd","...ggggg",".bbbbbbb","dbbbbyyb","d.bbbbbb","..bbb...","..ddd..."],"round":["........",".....mmm","...mmmmm","..mmwwmm","..mwwmmm",".mmwmmmm",".mmmmmmm",".mmmmmmm",".mmmmmmm","..mmmmmm","..Mmmmmm","...MMmmm",".....MMM","....nnnn","..nnnnnn","..nnnnnn"],"int":["........",".......y","......yy","..p...yy","..pp.kkk","..pppppp",".ppppppp","ppkppppp","pppppppp","ppppprrr","pppprkrk","pppppppp",".ppppppp","..pppppp","..pp..pp","..pp..pp"],"break":["................","....ggggggg.....","...gggggggggg...","...gggggggggg...","...dgggggggdd...","....ddddnnd.....","........nn......","........nn......",".......nn.......",".......nn.......","......nn........","......nn........",".....nn.........",".....rr.........","....rr..........","................"],"split":["........",".g......",".gg.....","..gg....","...gg...","....gg..",".....gg.","......gg",".......d","......gg","..rrrgg.",".rr.rr..",".r...r..",".rr.rr..","..rrr...","........"],"else":["........",".ggggggg",".gbbbbbb",".gbbbbbb",".gbbbbbw",".gbbbbww",".gbwwwww",".gbbwwww",".gbbbwww",".gbbwwbb","..gbbbbb","..gbbbbb","...gbbbb","....gbbb",".....ggb",".......g"],"jefe0":["........",".v......",".vv.....",".vvv.vvv","..vvvvvv","..vvvvvv",".vyyyvvv",".vyykvvv",".vvvvvvv",".vvvvvVV",".vkkkkkk",".vkwkkwk","..vkkkkk","...vvvvv","..MMMMrr",".MMMMMMr"],"jefe1":["....y..y","....yyyy","....yryy","..mmmmmm",".mmmmmmm",".mmssssm",".mssssss",".mskksss",".msswsss",".msssssr",".mssssss",".mmsssrr",".mm.ssss","..wwwwyw",".MMMMMMM","MMMMMMMM"],"jefe2":["........","....cccc","..cccccc",".ccbbbbb",".cbbwwww","cbbwwwww","cbwwwrrr","cbwwrrkk","cbwwrrkk","cbwwwrrr","cbbwwwww",".cbbwwww",".ccbbbbb","..cccccc","....cccc","........"],"jefe3":["........","....gggg","...ggggg","...gkkgg","...gyygg","...ggggg",".ddddkkk","gggddddd","ggggdccc","gggddccc","ggg.gddd","ggg.gggg","ddd..ggg","....ggg.","...dddd.","..ddddd."],"jefe4":["........",".g...www",".gg.wwss",".wwwssss",".wwsssss",".wssssss",".kkkkkkk",".kcckkss",".kkkksss","..ssssso","..swwwww","..swkkkk","...sssss","..wwwwrr",".wwwwwwr",".wwwwwwr"],"jefe5":["........","....rrrr","..rrrrrr",".rrrrrrr",".rrsssss",".rssssss",".kkkkkkk",".kkkkkkk",".rssssss",".rssssss",".rsssrrr",".rrsssss",".rr.ssss","..dddkkk",".ddddkyk","dddddkkk"],"jefe6":["........","...oooo.","..oooooo",".ooooooo",".oossooo",".ossssss",".skkkkks",".skwkssk",".sskssss",".ssssssr","..sssssr","...ssooo","..vvvwww",".vvvvwyw","vvvvvwww","vvvvvvvv"],"pipa":["................",".....vvvvvv.....","....vvvvvvvv....","...vwwvvvwwvv...","...vwkvvvwkvv...","...vvvvvvvvvv...","...pvvvvvvvvp...","....vvvrrvvv....",".....vvrvvv.....","......vvvv......","....vvvvyyv.....","...vvyyyvvvvv...","..vvvvvvvvyyvv..","..vyyvvvvvvvvv..","...vvvvvvvvvv...","................"],"jefe7":["..r.....","..rr....","...rr...","....rrrr","...rrrrr","..rrkrrr","..ryykrr","..rryyrr","..rrrrrr","..rkwkwk","...rrrrr",".kkkkkyy","kkrkkkky","kkrrkkkk","rr.kkkkk","...rr..."]}};
 const APUNTES=[
  [
@@ -2084,7 +419,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const azar = (a, b) => a + Math.random() * (b - a);
-const espera = ms => new Promise(r => setTimeout(r, ms));
+const espera = ms => new Promise(r => setTimeout(r, datos.rapido ? ms * .4 : ms));
 const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const igual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
@@ -2123,7 +458,7 @@ function sprite(clave, escala = 5) {
 }
 
 /* ---------- guardado ---------- */
-let datos = { hechas: [], record: 0, sonido: true };
+let datos = { hechas: [], record: 0, sonido: true, musica: true, efectos: true, crt: true, vibra: true, rapido: false, sabidas: [], falladas: [], partida: null, tutorial: false };
 try { Object.assign(datos, JSON.parse(localStorage.getItem("pyker") || "{}")); } catch (e) { /* sin almacenamiento */ }
 const guardar = () => { try { localStorage.setItem("pyker", JSON.stringify(datos)); } catch (e) { /* igual se juega */ } };
 
@@ -2146,14 +481,14 @@ function nota(midi, cuando, dur, tipo = "square", vol = .08) {
 const FX = { carta: [[84], 0, .07, "triangle", .2], quitar: [[72], 0, .07, "triangle", .16], boton: [[67, 74], .04, .08], ficha: [[88, 95], .03, .12, "sine", .18],
   multi: [[76, 83, 88], .035, .12], bien: [[72, 76, 79, 84], .07, .3, "triangle", .2], mal: [[55, 51, 46], .11, .3, "sawtooth"], moneda: [[83, 88], .07, .2],
   ganar: [[72, 72, 72, 76, 79, 76, 79, 84], .11, .3] };
-function suena(n) {
-  if (!audio || !datos.sonido) return;
+function suena(n, tono) {
+  if (!audio || !datos.sonido || !datos.efectos) return;
   const [notas, paso, dur, tipo, vol] = FX[n];
-  notas.forEach((m, i) => nota(m, audio.currentTime + i * paso, dur, tipo, vol));
+  notas.forEach((m, i) => nota(m + (tono || 0), audio.currentTime + i * paso, dur, tipo, vol));
 }
 const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 65]];
 function musica() {
-  if (!audio || audio.state !== "running") return;
+  if (!audio || audio.state !== "running" || !datos.musica) return;
   if (proximo < audio.currentTime) proximo = audio.currentTime + .05;
   while (proximo < audio.currentTime + .3) {
     const a = ACORDES[(pulso >> 3) % 4], i = pulso % 8;
@@ -2171,6 +506,7 @@ function ajustar() {
   document.body.classList.toggle("vertical", v);
   K = Math.min(innerWidth / (v ? 720 : 1280), innerHeight / (v ? 1280 : 720));
   $("#mesa").style.setProperty("--k", K);
+  document.documentElement.style.setProperty("--zm", Math.min(1, innerWidth / 940 > innerHeight / 740 ? innerHeight / 740 : Math.max(innerWidth / 940, Math.min(innerWidth / 620, innerHeight / 960))));
   chispas.width = innerWidth; chispas.height = innerHeight;
 }
 const chispas = $("#chispas"), gc = chispas.getContext("2d");
@@ -2191,7 +527,7 @@ function flotante(el, txt, color, tam = 40, dy = -50) {
   f.style.cssText = `left:${(r.x + r.width / 2 - m.x) / K}px;top:${(r.y + r.height / 2 - m.y) / K + dy}px;color:${color};font-size:${tam}px`;
   $("#temblor").append(f); setTimeout(() => f.remove(), 1150);
 }
-function temblar() { const t = $("#temblor"); t.classList.remove("tiembla"); void t.offsetWidth; t.classList.add("tiembla"); }
+function temblar() { if (!datos.vibra) return; const t = $("#temblor"); t.classList.remove("tiembla"); void t.offsetWidth; t.classList.add("tiembla"); }
 
 const PALETAS = { menu: ["#34183f", "#962e5c", "#28648c"], tienda: ["#321c1e", "#924c28", "#60283e"], 0: ["#123434", "#206a56", "#144656"], 1: ["#1c224e", "#34569a", "#462e7a"],
   2: ["#2e1846", "#70388e", "#32286e"], 3: ["#3c2218", "#965c2c", "#603228"], 4: ["#0e2844", "#1e7088", "#184070"], 5: ["#421630", "#9c3460", "#5c265a"],
@@ -2226,6 +562,13 @@ function cuadro(ms) {
     gl.uniform1f(uT, quieto ? 4 : ms / 1000); gl.uniform3fv(uC, colorActual.flat()); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   gc.clearRect(0, 0, chispas.width, chispas.height);
+  if (!quieto) {
+    gc.font = `${Math.round(30 * K)}px pix, monospace`; gc.fillStyle = "rgba(255,255,255,.09)";
+    ["if", "()", "[ ]", "for", ":", "==", "def", "while", "#", "print", '" "', "+"].forEach((s, i) => {
+      const y = innerHeight - ((ms / (38 + i * 5) + i * 137) % (innerHeight + 80)) + 40;
+      gc.fillText(s, (i * .0837 + .03) * innerWidth + Math.sin(ms / 1700 + i) * 18, y);
+    });
+  }
   particulas = particulas.filter(p => (p.vida -= dt) > 0 && p.y < innerHeight + 20);
   for (const p of particulas) {
     p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * K * dt;
@@ -2261,6 +604,12 @@ function validas(q) {
   return lista;
 }
 
+function repartoDe(q) {
+  const sol = q.solucion, cartas = [...sol, ...q.trampas.slice(0, Math.max(0, 8 - sol.length))];
+  for (let i = 0; i < 20; i++) { barajar(cartas); if (!igual(cartas.slice(0, sol.length), sol)) break; }
+  return cartas;
+}
+
 class Partida {
   constructor(mesa) {
     Object.assign(this, { mesa, ciega: 0, monedas: 4, comodines: [], crece: 0, aciertos: 0, fallos: 0, mejor: 0, mazos: {}, q: null });
@@ -2277,17 +626,22 @@ class Partida {
     this.nueva();
   }
   nueva() {
+    if (this.estudio) { this.q = this.cola.shift(); this.mano = repartoDe(this.q); return; }
     let mazo = this.mazos[this.mesa];
     if (!mazo || !mazo.length) {
       mazo = this.mazos[this.mesa] = barajar([...MESAS[this.mesa].preguntas]);
       if (mazo.length > 1 && mazo[mazo.length - 1] === this.q) mazo.unshift(mazo.pop());
     }
     this.q = mazo.pop();
-    const sol = this.q.solucion, cartas = [...sol, ...this.q.trampas.slice(0, Math.max(0, 8 - sol.length))];
-    for (let i = 0; i < 20; i++) { barajar(cartas); if (!igual(cartas.slice(0, sol.length), sol)) break; }
-    this.mano = cartas;
+    this.mano = repartoDe(this.q);
   }
   jugar(jugada) {
+    anotar(this.q, validas(this.q).some(v => igual(v, jugada)));
+    if (this.estudio) {
+      const ok = validas(this.q).some(v => igual(v, jugada));
+      if (ok) this.aciertos++; else this.fallos++;
+      return { ok, estudio: true };
+    }
     if (!validas(this.q).some(v => igual(v, jugada))) {
       this.fallos++; this.racha = 0;
       if (this.escudo) { this.escudo = false; return { ok: false, escudo: true }; }
@@ -2356,7 +710,7 @@ function carta(v, i, larga, extra = "") {
     const sangria = v.length - v.trimStart().length;
     return `<button class="carta larga ${extra}" data-c="${i}" style="--i:${i};--palo:${color}"><span class="cara"><span><span class="cm">${"·".repeat(sangria)}</span>${colorear(v.trimStart())}</span></span></button>`;
   }
-  const largo = v.length, tam = largo <= 3 ? 52 : largo <= 5 ? 40 : largo <= 8 ? 32 : 25;
+  const largo = v.length, tam = largo <= 3 ? 52 : largo <= 5 ? 40 : largo <= 7 ? 32 : 26;
   return `<button class="carta alta ${extra}" data-c="${i}" style="--i:${i};--palo:${color}"><span class="cara" data-s="${s}"><i>${s}</i><b style="font-size:${tam}px">${esc(v)}</b><i>${s}</i></span></button>`;
 }
 function comodin(k, i, accion = "info") {
@@ -2370,14 +724,21 @@ function menu() {
     const izq = i < 5, k = i % 5, x = (izq ? 30 : 1130) + (izq ? 1 : -1) * (k % 2 * 120 + k * 8);
     return `<div class="adorno flota" style="left:${x}px;top:${30 + k * 130}px;animation-delay:${-i * .4}s">${carta(v, i, false)}</div>`;
   }).join("");
+  const guardada = datos.partida;
   mostrar("menu", `${adornos}<div class="centro menu">
     <h1 class="logo" aria-label="Pyker">${[..."PYKER"].map((l, i) => `<span style="--i:${i}">${l}</span>`).join("")}</h1>
-    <p class="rosa" style="font-size:36px">aprende Python jugando cartas</p>
-    <div class="flota">${sprite("pipa", 5)}</div>
-    ${boton("mesas", "JUGAR", "var(--rojo)", 'style="font-size:48px"')}
-    ${boton("apuntes", "APUNTES")}
-    ${boton("ayuda", "CÓMO JUGAR", "var(--verde)")}
-    ${boton("sonido", `SONIDO: ${datos.sonido ? "SÍ" : "NO"}`, "var(--morado)")}
+    <p class="rosa" style="font-size:34px">aprende Python jugando cartas</p>
+    <div class="flota">${sprite("pipa", 4)}</div>
+    <div class="menu-botones">
+      ${guardada ? boton("continuar", `CONTINUAR · mesa ${guardada.mesa + 1}`, "var(--naranja)", 'class="ancho"') : ""}
+      ${boton("mesas", guardada ? "PARTIDA NUEVA" : "JUGAR", "var(--rojo)", 'class="ancho grande-b"')}
+      ${boton("estudiar", "ESTUDIAR", "var(--verde)")}
+      ${boton("fallos", `MIS FALLOS (${datos.falladas.length})`, "var(--morado)", datos.falladas.length ? "" : "disabled")}
+      ${boton("apuntes", "APUNTES")}
+      ${boton("ayuda", "CÓMO JUGAR")}
+      ${boton("ajustes", "AJUSTES", "var(--borde)", 'class="ancho"')}
+    </div>
+    <p class="gris" style="font-size:22px">Aprendidas ${sabidas()} de ${total()} preguntas · Récord ${datos.record}</p>
   </div>`);
 }
 function ayuda() {
@@ -2396,13 +757,15 @@ function apuntes(m = 0, volver = volverDeApuntes) {
     <div class="panel hoja">${APUNTES[m].map(([t, c]) => `<section><h3>${esc(t)}</h3><pre>${c.split("\n").map(colorear).join("\n")}</pre></section>`).join("")}</div>
     <div class="fila">${boton("volver", "VOLVER", "var(--rojo)")}</div>`);
 }
-function mesas() {
-  mostrar("mesas", `<div class="centro"><h2>ELIGE TU MESA</h2><div class="mesas">${MESAS.map((m, i) => `
-    <button class="panel tema" data-a="elegir" data-n="${i}"><span class="gris">Mesa ${i + 1}</span>${datos.hechas.includes(i) ? '<span class="hecha">★</span>' : ""}
-    <span class="flota" style="animation-delay:${-i * .3}s">${sprite("jefe" + i, 6)}</span><span class="nombre">${m.nombre}</span></button>`).join("")}</div>
+function mesas(estudio = false) {
+  mostrar("mesas", `<div class="centro"><h2>${estudio ? "¿QUÉ QUIERES ESTUDIAR?" : "ELIGE TU MESA"}</h2><div class="mesas">${MESAS.map((m, i) => `
+    <button class="panel tema" data-a="${estudio ? "estudiarMesa" : "elegir"}" data-n="${i}"><span class="gris">Mesa ${i + 1}</span>${datos.hechas.includes(i) ? '<span class="hecha">★</span>' : ""}
+    <span class="flota" style="animation-delay:${-i * .3}s">${sprite("jefe" + i, 6)}</span><span class="nombre">${m.nombre}</span>
+    <span class="avance"><i style="width:${sabidas(i) / m.preguntas.length * 100}%"></i><b>${sabidas(i)}/${m.preguntas.length} aprendidas</b></span></button>`).join("")}</div>
     ${boton("menu", "VOLVER", "var(--morado)")}</div>`);
 }
 function ciegas() {
+  salvar("ciegas");
   mostrar("ciegas", `<div class="centro"><h2>Mesa ${P.mesa + 1}: ${MESAS[P.mesa].nombre}</h2><p class="oro tit" style="font-size:44px"><span class="moneda"></span>${P.monedas}</p>
     <div class="fila ciegas">${[0, 1, 2].map(i => `<div class="panel ciega ${i === P.ciega ? "actual" : ""}" style="--c:${COLOR_CIEGA[i]}">
       <div class="placa">${CIEGAS[i]}</div>
@@ -2417,28 +780,33 @@ function ciegas() {
 let J = null;
 function empezarCiega() {
   P.empezar();
+  montarJuego();
+  J.puntos = 0; repartir();
+  const j = P.jefe;
+  anunciar(j ? j.nombre : CIEGAS[P.ciega], j ? j.regla : `Consigue ${P.objetivo()} puntos`, j ? "jefe" + P.mesa : "pipa", j ? "var(--rojo)" : COLOR_CIEGA[P.ciega]);
+}
+function montarJuego() {
   const j = P.jefe, col = COLOR_CIEGA[P.ciega];
-  mostrar("juego", `<div class="partida">
+  mostrar("juego", `<div class="partida ${P.estudio ? "estudio" : ""}">
     <aside class="lado">
       <div class="panel objetivo" style="--c:${col}"><div class="placa" style="font-size:29px">${j ? j.nombre : CIEGAS[P.ciega]}</div>
         ${j ? sprite("jefe" + P.mesa, 5) : `<div class="ficha-ciega" style="width:76px;height:76px;font-size:44px">${"SL"[P.ciega]}</div>`}
         <div><span class="gris">Consigue</span><div class="grande">${P.objetivo()}</div><span class="${j ? "rosa" : "oro"}">${j ? j.regla : `Premio ${PREMIOS[P.ciega]} monedas`}</span></div></div>
-      <div class="panel marcador"><div>Puntos<strong id="puntos">0</strong></div><div class="barra"><i id="barra"></i></div></div>
-      <div class="panel cuenta"><b class="f" id="fichas">0</b><span class="rojo">x</span><b class="m" id="multi">0</b></div>
+      <div class="panel marcador"><div>Puntos<strong id="puntos">0</strong></div><div class="barra"><i id="barra"></i></div><small id="faltan"></small></div>
+      <div class="panel cuenta"><b class="f" id="fichas">0</b><span class="rojo">x</span><b class="m" id="multi">0</b><small>fichas x multi</small></div>
       <div class="datos"><div class="panel">Manos<b id="manos" style="color:var(--azul)"></b></div><div class="panel">Descartes<b id="descartes" class="rojo"></b></div><div class="panel">Racha<b id="racha" class="verde"></b></div></div>
       <div class="panel pie-lado"><span class="oro"><span class="moneda"></span><span id="monedas"></span></span><span>${P.mesa + 1}-${P.ciega + 1}</span></div>
       <div class="pipa" id="pipa"><div class="bocadillo" id="frase"></div>${sprite("pipa", 5)}</div>
     </aside>
     <section class="zona">
       <div class="comodines">${[0, 1, 2, 3, 4].map(i => P.comodines[i] ? comodin(P.comodines[i], i) : '<div class="hueco"></div>').join("")}
-        <div class="ayuda"><b>Comodines ${P.comodines.length}/5</b>${boton("salir", "SALIR", "var(--morado)", 'style="font-size:26px;min-height:40px"')}</div></div>
-      <div class="panel editor"><header><i></i><i></i><i></i><span id="enunciado"></span></header><div class="codigo" id="codigo"></div><footer id="pie"></footer></div>
+        <div class="ayuda"><b>Comodines ${P.comodines.length}/5</b>${boton("pausa", "PAUSA", "var(--morado)", 'style="font-size:30px;min-height:40px"')}</div></div>
+      <div class="panel editor"><header><i></i><i></i><i></i><span id="enunciado"></span><span id="guia"></span></header><div class="codigo" id="codigo"></div><footer id="pie"></footer></div>
       <div id="abajo"></div>
       <div class="botones" id="botones"></div>
     </section>
     <div class="panel reloj" id="reloj" hidden></div></div>`, P.mesa);
-  J = { puntos: 0, frase: "¡Tú puedes! Lee con calma." };
-  repartir();
+  J = { puntos: P.puntos || 0, frase: "¡Tú puedes! Lee con calma." };
 }
 function decir(frase, animo = "") { J.frase = frase; $("#frase").textContent = frase; $("#pipa").className = "pipa " + animo; }
 function marcadores() {
@@ -2463,24 +831,25 @@ function repartir() {
   $("#reloj").hidden = !J.reloj; $("#reloj").textContent = J.reloj;
   poner("fichas", 0); poner("multi", 0); marcadores(); decir(J.frase);
   actualizarCartas(); pintarCodigo();
+  if (!P.estudio) { ponerPuntos(); salvar("juego"); }
   suena("carta");
 }
 function pintarCodigo() {
   const q = P.q, caja = $("#codigo"), puestas = J.elegidas.map(i => P.mano[i]);
   if (q.tipo === "teoria") {
     caja.style.setProperty("--tam", "28px");
-    caja.innerHTML = `<p class="pregunta">${esc(q.enunciado)}<br><br>${puestas.length ? `<span class="puesto">${esc(puestas[0])}</span>` : '<span class="hueco-c"></span>'}</p>`;
+    caja.innerHTML = `<p class="pregunta">${esc(q.enunciado)}<br><br>${puestas.length ? `<span class="puesto" data-q="0">${esc(puestas[0])}</span>` : '<span class="hueco-c"></span>'}</p>`;
     caja.style.display = "flex"; return;
   }
   caja.style.display = "";
   let lineas;
   if (q.tipo === "ordena") {
-    lineas = q.solucion.map((_, i) => i < puestas.length ? colorear(puestas[i]) : '<span class="hueco-c"></span>');
+    lineas = q.solucion.map((_, i) => i < puestas.length ? `<span class="linea-puesta" data-q="${i}" title="Toca para quitar">${colorear(puestas[i])}</span>` : `<span class="hueco-c ${i === puestas.length ? "siguiente" : ""}"></span>`);
   } else {
     let n = 0;
     lineas = q.codigo.split("\n").map(l => l.split("___").map(colorear).reduce((a, b) => {
-      const v = puestas[n++];
-      return a + (v === undefined ? '<span class="hueco-c"></span>' : `<span class="puesto">${colorear(v)}</span>`) + b;
+      const k = n++, v = puestas[k];
+      return a + (v === undefined ? `<span class="hueco-c ${k === puestas.length ? "siguiente" : ""}"></span>` : `<span class="puesto" data-q="${k}" title="Toca para quitar">${colorear(v)}</span>`) + b;
     }));
   }
   caja.style.setProperty("--tam", lineas.length > 8 ? "21px" : lineas.length > 6 ? "24px" : lineas.length > 4 ? "30px" : "36px");
@@ -2498,12 +867,16 @@ function actualizarCartas() {
     m.textContent = n + 1;
   });
   if (J.estado === "elegir") {
+    guiar();
     const hay = J.elegidas.length > 0;
-    $("#botones").innerHTML = boton("jugar", "JUGAR", "var(--azul)", hay ? "" : "disabled") + boton("borrar", "BORRAR", "var(--morado)", hay ? "" : "disabled")
-      + boton("descartar", "DESCARTAR", "var(--rojo)", P.descartes > 0 ? "" : "disabled") + boton("pista", "PISTA $1", "var(--naranja)", puedePista() ? "" : "disabled");
+    const lleno = J.elegidas.length === P.q.solucion.length;
+    $("#botones").innerHTML = boton("jugar", P.estudio ? "COMPROBAR" : "JUGAR", "var(--azul)", (hay ? "" : "disabled") + (lleno ? ' class="listo"' : ""))
+      + boton("borrar", "BORRAR", "var(--morado)", hay ? "" : "disabled")
+      + (P.estudio ? boton("pista", "PISTA", "var(--naranja)", puedePista() ? "" : "disabled") + boton("saltar", "SALTAR", "var(--rojo)")
+        : boton("descartar", "CAMBIAR RETO", "var(--rojo)", P.descartes > 0 ? "" : "disabled") + boton("pista", "PISTA $1", "var(--naranja)", puedePista() ? "" : "disabled"));
   }
 }
-const puedePista = () => P.monedas >= 1 && !(P.jefe && P.jefe.sinPista) && J.pista === null;
+const puedePista = () => J.pista === null && (P.estudio || (P.monedas >= 1 && !(P.jefe && P.jefe.sinPista)));
 function pulsar(i) {
   if (J.estado !== "elegir" || i >= P.mano.length) return;
   const n = J.elegidas.indexOf(i), tope = P.q.solucion.length;
@@ -2517,7 +890,7 @@ function pedirPista() {
   if (J.estado !== "elegir" || !puedePista()) return;
   const sol = P.q.solucion; let n = 0;
   while (n < J.elegidas.length && P.mano[J.elegidas[n]] === sol[n]) n++;
-  J.elegidas.length = n; P.monedas--;
+  J.elegidas.length = n; if (!P.estudio) P.monedas--;
   J.pista = P.mano.findIndex((v, i) => v === sol[n] && !J.elegidas.includes(i));
   decir("Psst... mira la carta que brilla."); marcadores(); pintarCodigo(); actualizarCartas();
 }
@@ -2526,7 +899,17 @@ async function jugar(porTiempo = false) {
   J.estado = "animando"; J.pista = null;
   const mio = turno, sigue = () => turno === mio;
   const res = P.jugar(porTiempo ? [] : J.elegidas.map(i => P.mano[i]));
-  J.res = res; actualizarCartas(); $("#botones").innerHTML = ""; marcadores();
+  res.jugada = J.elegidas.map(i => P.mano[i]);
+  J.res = res; actualizarCartas(); $("#botones").innerHTML = ""; marcadores(); $("#guia").textContent = "";
+  J.elegidas.forEach(i => $(`[data-c="${i}"]`)?.classList.add(res.ok ? "bien" : "mal"));
+  if (!P.estudio) salvar("juego", true);
+  if (res.estudio) {
+    suena(res.ok ? "bien" : "mal"); flotante($("#codigo"), res.ok ? "¡Bien!" : "¡Casi!", res.ok ? "var(--verde)" : "var(--rojo)", 100, 0);
+    if (res.ok) J.elegidas.forEach(i => estallido($(`[data-c="${i}"]`), "#4ec484", 18, 220)); else temblar();
+    decir(res.ok ? "¡Genial! Mira cómo funciona." : "Mira el paso a paso, ya verás.", res.ok ? "feliz" : "triste");
+    await espera(600); if (sigue()) repaso();
+    return;
+  }
   if (!res.ok) {
     await espera(250); if (!sigue()) return;
     temblar(); suena("mal"); flotante($("#codigo"), res.escudo ? "¡ESCUDO!" : porTiempo ? "¡Tiempo!" : "¡Casi!", "var(--rojo)", 100, 0);
@@ -2539,7 +922,7 @@ async function jugar(porTiempo = false) {
     await espera(230); if (!sigue()) return;
     const e = $(`[data-c="${J.elegidas[n]}"]`);
     e.classList.remove("golpe"); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; e.classList.add("golpe");
-    poner("fichas", Math.round(porCarta * (n + 1)), true); suena("ficha"); estallido(e, "#2e94f0", 12, 160); flotante(e, `+${Math.round(porCarta)}`, "var(--azul)");
+    poner("fichas", Math.round(porCarta * (n + 1)), true); suena("ficha", n * 2); estallido(e, "#2e94f0", 12, 160); flotante(e, `+${Math.round(porCarta)}`, "var(--azul)");
   }
   await espera(300); if (!sigue()) return;
   poner("multi", res.base.m, true); suena("multi"); estallido($("#multi"), "#f05254", 16, 170);
@@ -2554,8 +937,10 @@ async function jugar(porTiempo = false) {
   suena("bien"); flotante($("#puntos"), `+${res.puntos}`, "var(--oro)", 76, 40); estallido($("#puntos"), "#ffc442", 40, 300); temblar();
   contar($("#puntos"), J.puntos, P.puntos); J.puntos = P.puntos;
   $("#barra").style.width = Math.min(100, P.puntos / P.objetivo() * 100) + "%";
-  if (P.superada) $("#barra").style.background = "var(--verde)";
-  decir("¡Siii! ¡Eso es!", "feliz");
+  ponerPuntos(true);
+  decir(["¡Siii! ¡Eso es!", "¡Qué máquina!", "¡Bien leído!", "¡Toma ya!"][P.aciertos % 4], "feliz");
+  if (P.racha >= 3) { await espera(200); if (!sigue()) return; flotante($("#codigo"), `¡RACHA x${P.racha}!`, "var(--rosa)", 90, 0); suena("ganar"); }
+  if (P.superada) { confeti(); anunciar("¡CIEGA SUPERADA!", `${P.puntos} puntos`, "pipa", "var(--verde)"); }
   await espera(500); if (sigue()) repaso();
 }
 function contar(el, de, a) {
@@ -2564,27 +949,24 @@ function contar(el, de, a) {
 }
 function repaso() {
   const res = J.res, q = P.q;
-  J.estado = "revisar"; J.frase = $("#frase").textContent;
-  const titulo = res.ok ? `¡Correcto!  ${res.f} x ${res.m} = ${res.puntos}` : res.escudo ? "Tu escudo te salvó la mano" : "La respuesta correcta era:";
-  const sol = res.ok ? "" : `<pre>${q.solucion.map(colorear).join(q.tipo === "ordena" ? "\n" : "   ")}</pre>`;
-  $("#abajo").innerHTML = `<div class="panel repaso" style="--c:var(${res.ok ? "--verde" : "--rojo"})"><h3>${titulo}</h3>${sol}<p>${esc(q.explica)}</p></div>`;
+  J.estado = "revisar";
+  const titulo = res.ok ? (res.estudio ? "¡Correcto!" : `¡Correcto!  ${res.f} fichas x ${res.m} = ${res.puntos}`) : res.escudo ? "Tu escudo te salvó la mano" : "Esta vez no";
+  const lista = (t, l, marca) => `<div><h4>${t}</h4>${l.length ? l.map((v, i) => `<pre class="${marca ? (v === q.solucion[i] ? "si" : "no") : "si"}">${marca ? (v === q.solucion[i] ? "✓" : "✗") : q.tipo === "ordena" ? i + 1 : "✓"} ${colorear(v)}</pre>`).join("") : '<pre class="no">(sin respuesta)</pre>'}</div>`;
+  const cuerpo = res.ok ? "" : `<div class="comparar">${lista("Tu respuesta", res.jugada, true)}${lista("La correcta", q.solucion, false)}</div>`;
+  $("#abajo").innerHTML = `<div class="panel repaso" style="--c:var(${res.ok ? "--verde" : "--rojo"})"><h3>${titulo}</h3><p>${esc(q.explica)}</p>${cuerpo}</div>`;
   $("#reloj").hidden = true;
-  const [t, c] = P.superada ? ["COBRAR", "var(--oro)"] : P.derrota ? ["VER FINAL", "var(--rojo)"] : ["SIGUIENTE", "var(--verde)"];
-  $("#botones").innerHTML = boton("seguir", t, c, 'style="min-width:230px"');
+  const [t, c] = P.estudio ? [P.cola.length ? "SIGUIENTE" : "TERMINAR", "var(--verde)"] : P.superada ? ["COBRAR", "var(--oro)"] : P.derrota ? ["VER FINAL", "var(--rojo)"] : ["SIGUIENTE", "var(--verde)"];
+  $("#botones").innerHTML = (q.traza ? boton("traza", "▶ VER PASO A PASO", "var(--morado)") : "") + boton("seguir", t, c, 'class="listo" style="min-width:230px"');
 }
 function seguir() {
   if (J.estado !== "revisar") return;
+  if (P.estudio) return siguienteEstudio();
   if (P.superada) { suena("ganar"); tienda(P.cobrar()); }
   else if (P.derrota) final(false);
   else { P.nueva(); J.frase = "Siguiente reto. ¡Vamos!"; repartir(); }
 }
-function salir() {
-  if (Date.now() - avisoSalir < 2500) return menu();
-  avisoSalir = Date.now();
-  decir("¿Salir? Pulsa otra vez.", "triste"); flotante($('[data-a="salir"]'), "Pulsa otra vez", "var(--rosa)", 34, 50);
-}
 setInterval(() => {
-  if (vista !== "juego" || J.estado !== "elegir" || !J.reloj) return;
+  if (vista !== "juego" || J.estado !== "elegir" || !J.reloj || hayModal()) return;
   J.reloj--; const r = $("#reloj"); r.textContent = J.reloj; r.classList.toggle("rojo", J.reloj <= 10);
   if (!J.reloj) jugar(true);
 }, 1000);
@@ -2593,6 +975,7 @@ setInterval(() => {
 let T = null;
 function tienda(cobro) { T = { cobro, oferta: P.oferta(), cambio: 3 }; pintarTienda(); }
 function pintarTienda() {
+  salvar("tienda");
   mostrar("tienda", `<div class="tienda">
     <div><div class="panel cobro"><h3 class="verde" style="font-size:40px">¡Ciega superada!</h3>${T.cobro.map(([n, v]) => `<p><span class="gris">${n}</span><b>+${v}</b></p>`).join("")}<p>Total<b style="font-size:54px">+${T.cobro.reduce((s, x) => s + x[1], 0)}</b></p></div>
       <div class="flota" style="margin:30px auto;width:max-content">${sprite("pipa", 7)}</div></div>
@@ -2613,6 +996,7 @@ function comprar(el) {
 function vender(k) { P.comodines.splice(P.comodines.indexOf(k), 1); P.monedas += Math.max(1, COMODINES[k][2] >> 1); suena("moneda"); pintarTienda(); }
 function siguiente() { if (P.avanzar()) ciegas(); else final(true); }
 function final(victoria) {
+  datos.partida = null;
   datos.record = Math.max(datos.record, P.mejor); guardar();
   const filas = [["Mesa alcanzada", `${P.mesa + 1} - ${MESAS[P.mesa].nombre}`], ["Aciertos", P.aciertos], ["Fallos", P.fallos], ["Mejor mano", P.mejor], ["Récord", datos.record]];
   mostrar("final", `<div class="centro"><h2 style="font-size:104px;color:var(${victoria ? "--oro" : "--rojo"})">${victoria ? "¡HAS GANADO!" : "FIN DE LA PARTIDA"}</h2>
@@ -2624,7 +1008,7 @@ function final(victoria) {
 
 /* ---------- entrada ---------- */
 const ACCIONES = {
-  menu, mesas, ayuda, jugar: () => jugar(), seguir, salir, siguiente, comprar, pista: pedirPista,
+  menu, mesas: () => mesas(), ayuda, jugar: () => jugar(), seguir, siguiente, comprar, pista: pedirPista,
   apuntes: () => apuntes(0, "menu"), apuntesCiega: () => apuntes(P.mesa, "ciegas"), hoja: e => apuntes(+e.dataset.n),
   volver: () => volverDeApuntes === "ciegas" ? ciegas() : menu(),
   sonido: e => { alternarSonido(); e.textContent = `SONIDO: ${datos.sonido ? "SÍ" : "NO"}`; },
@@ -2647,6 +1031,9 @@ function globo(el) {
 document.addEventListener("click", ev => {
   despertarAudio();
   const c = ev.target.closest("[data-c]");
+  if (hayModal()) { const m = ev.target.closest("[data-a]"); if (m && !m.disabled) { suena("boton"); ACCIONES[m.dataset.a](m); } return; }
+  const puesta = ev.target.closest("[data-q]");
+  if (puesta && vista === "juego" && J.estado === "elegir") return pulsar(J.elegidas[+puesta.dataset.q]);
   if (c && vista === "juego") return pulsar(+c.dataset.c);
   if (c) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = "golpe .35s"; suena("carta"); return; }
   const b = ev.target.closest("[data-a]");
@@ -2669,7 +1056,8 @@ document.addEventListener("keydown", ev => {
   despertarAudio();
   const k = ev.key.toLowerCase();
   if (k === "m") return alternarSonido();
-  if (k === "escape") return vista === "juego" ? salir() : vista === "apuntes" ? ACCIONES.volver() : menu();
+  if (hayModal()) return teclaModal(k);
+  if (k === "escape") return vista === "juego" ? pausa() : vista === "apuntes" ? ACCIONES.volver() : menu();
   if (vista === "juego") {
     if (k === "enter" || k === " ") { ev.preventDefault(); if (J.estado === "revisar") seguir(); else jugar(); }
     else if (J.estado !== "elegir") return;
@@ -2680,8 +1068,192 @@ document.addEventListener("keydown", ev => {
     else if (k === "h") pedirPista();
   }
 });
+/* ---------- progreso ---------- */
+function claveDe(q) { return [q.enunciado, q.codigo, q.solucion.join("|")].join("§"); }
+const todas = () => MESAS.flatMap(m => m.preguntas);
+const total = () => todas().length;
+function sabidas(mesa) { const s = new Set(datos.sabidas); return (mesa === undefined ? todas() : MESAS[mesa].preguntas).filter(q => s.has(claveDe(q))).length; }
+function anotar(q, ok) {
+  const k = claveDe(q);
+  datos.falladas = datos.falladas.filter(x => x !== k);
+  if (!ok) datos.falladas.push(k); else if (!datos.sabidas.includes(k)) datos.sabidas.push(k);
+  guardar();
+}
+
+/* ---------- continuar partida ---------- */
+function salvar(donde, respondida = false) {
+  if (!P || P.estudio) return;
+  const { mazos, q, ...resto } = P;
+  datos.partida = { ...resto, donde, respondida, pregunta: q ? claveDe(q) : null, tienda: donde === "tienda" ? T : null };
+  guardar();
+}
+function continuar() {
+  const g = datos.partida;
+  if (!g) return menu();
+  const { donde, respondida, pregunta, tienda: t, ...resto } = g;
+  P = Object.assign(new Partida(g.mesa), resto);
+  P.q = pregunta ? MESAS[P.mesa].preguntas.find(q => claveDe(q) === pregunta) || null : null;
+  if (donde === "tienda" && t) { T = t; return pintarTienda(); }
+  if (donde !== "juego" || !P.q) return ciegas();
+  if (respondida && P.superada) return tienda(P.cobrar());
+  if (respondida && P.derrota) return final(false);
+  montarJuego();
+  J.puntos = P.puntos;
+  if (respondida) P.nueva();
+  repartir();
+}
+
+/* ---------- ayudas en pantalla ---------- */
+function ponerPuntos(animando) {
+  if (!animando) $("#puntos").textContent = P.puntos;
+  $("#barra").style.width = Math.min(100, P.puntos / P.objetivo() * 100) + "%";
+  $("#barra").style.background = P.superada ? "var(--verde)" : "";
+  $("#faltan").textContent = P.superada ? "¡Objetivo conseguido!" : `Te faltan ${P.objetivo() - P.puntos} puntos`;
+}
+function guiar() {
+  const q = P.q, hay = J.elegidas.length, n = q.solucion.length;
+  const texto = { imprime: "Elige lo que sale", teoria: "Elige la respuesta", completa: n > 1 ? `Rellena los huecos ${hay}/${n}` : "Rellena el hueco", ordena: `Ordena las líneas ${hay}/${n}` }[q.tipo];
+  const g = $("#guia");
+  g.textContent = hay === n ? "¡Listo! Pulsa el botón azul" : texto;
+  g.className = hay === n ? "listo" : "";
+}
+
+/* ---------- ventanas emergentes ---------- */
+const modal = $("#modal");
+const hayModal = () => !modal.hidden;
+let reproductor = 0, traza = null;
+function abrir(html, clase = "") {
+  modal.innerHTML = `<div class="panel ventana ${clase}" role="dialog" aria-modal="true">${html}</div>`;
+  modal.hidden = false; $("#globo").hidden = true;
+}
+function cerrar() { clearInterval(reproductor); modal.hidden = true; modal.innerHTML = ""; }
+function teclaModal(k) {
+  if (k === "escape") return cerrar();
+  if (modal.querySelector(".traza")) {
+    if (k === "arrowright" || k === "enter" || k === " ") irPaso(traza.i + 1);
+    else if (k === "arrowleft") irPaso(traza.i - 1);
+  }
+}
+
+function pausa() {
+  if (vista !== "juego") return;
+  abrir(`<h2>PAUSA</h2>${boton("cerrar", "SEGUIR JUGANDO", "var(--verde)")}${boton("apuntesModal", "VER APUNTES DEL TEMA")}
+    ${boton("ajustes", "AJUSTES", "var(--borde)")}${boton("menu", "SALIR AL MENÚ", "var(--rojo)")}
+    <p class="gris">${P.estudio ? "Tus aciertos ya están guardados." : "La partida se guarda: podrás continuarla."}</p>`);
+}
+function ajustes() {
+  const fila = (clave, nombre) => boton("alternar", `${nombre}: ${datos[clave] ? "SÍ" : "NO"}`, datos[clave] ? "var(--verde)" : "var(--borde)", `data-k="${clave}"`);
+  abrir(`<h2>AJUSTES</h2>${fila("sonido", "SONIDO")}${fila("musica", "MÚSICA")}${fila("efectos", "EFECTOS")}${fila("vibra", "TEMBLOR")}
+    ${fila("crt", "PANTALLA ANTIGUA")}${fila("rapido", "ANIMACIÓN RÁPIDA")}${boton("cerrar", "LISTO", "var(--azul)")}`);
+}
+function aplicarAjustes() {
+  $("#crt").hidden = !datos.crt;
+  if (maestro) maestro.gain.value = datos.sonido ? 1 : 0;
+}
+
+/* ---------- ejecución paso a paso ---------- */
+function codigoDe(q) {
+  if (q.tipo === "ordena") return q.solucion.join("\n");
+  let n = 0;
+  return q.tipo === "completa" ? q.codigo.replace(/___/g, () => q.solucion[n++]) : q.codigo;
+}
+function verTraza() {
+  const q = P.q;
+  traza = { i: 0, q };
+  abrir(`<h3>Así lo ejecuta Python</h3>
+    <div class="traza">
+      <div class="t-codigo">${codigoDe(q).split("\n").map((l, i) => `<div data-l="${i + 1}"><em>${i + 1}</em><span>${colorear(l) || " "}</span></div>`).join("")}</div>
+      <div class="t-lado"><h4>Variables</h4><div id="t-vars"></div><h4>Pantalla</h4><pre id="t-salida"></pre></div>
+    </div>
+    <p id="t-info"></p>
+    <div class="fila">${boton("pasoAntes", "◀ ATRÁS", "var(--borde)")}${boton("pasoAuto", "▶ AUTO", "var(--morado)")}${boton("pasoSiguiente", "SIGUIENTE ▶")}${boton("cerrar", "CERRAR", "var(--rojo)")}</div>`, "ancha");
+  irPaso(0);
+}
+function irPaso(i) {
+  const pasos = traza.q.traza;
+  traza.i = Math.max(0, Math.min(pasos.length - 1, i));
+  const [linea, vars, salida, dentro] = pasos[traza.i], antes = traza.i ? pasos[traza.i - 1] : [0, {}, "", ""];
+  $$(".t-codigo>div", modal).forEach(d => d.classList.toggle("aqui", +d.dataset.l === linea));
+  $(".t-codigo .aqui", modal)?.scrollIntoView({ block: "nearest" });
+  $("#t-vars").innerHTML = Object.entries(vars).map(([k, v]) => `<span class="var ${antes[1][k] !== v ? "nueva" : ""}">${k} <b>${esc(v)}</b></span>`).join("") || '<span class="gris">todavía ninguna</span>';
+  $("#t-salida").textContent = salida;
+  const cambios = [];
+  for (const k in vars) if (antes[1][k] !== vars[k]) cambios.push(`${k} vale ${vars[k]}`);
+  if (salida !== antes[2]) cambios.push("se escribe en pantalla");
+  $("#t-info").textContent = `Paso ${traza.i + 1} de ${pasos.length}, línea ${linea}${dentro ? ` (dentro de ${dentro})` : ""}${cambios.length ? ": " + cambios.join(", ") : ""}`;
+  $('[data-a="pasoAntes"]', modal).disabled = traza.i === 0;
+  $('[data-a="pasoSiguiente"]', modal).disabled = traza.i === pasos.length - 1;
+  suena("carta", Math.min(traza.i, 14));
+}
+function autoPaso() {
+  clearInterval(reproductor);
+  if (traza.i >= traza.q.traza.length - 1) irPaso(0);
+  reproductor = setInterval(() => { if (traza.i >= traza.q.traza.length - 1) clearInterval(reproductor); else irPaso(traza.i + 1); }, 750);
+}
+
+/* ---------- modo estudio ---------- */
+function estudiar(cola, mesa, titulo) {
+  P = new Partida(mesa);
+  Object.assign(P, { estudio: true, cola, titulo, cuantas: cola.length, puntos: 0, racha: 0, manos: 0, descartes: 0, aciertos: 0, fallos: 0 });
+  P.nueva();
+  montarJuego();
+  $(".lado").insertAdjacentHTML("afterbegin", `<div class="panel estudio-info"><div class="placa" style="--c:var(--verde)">${titulo}</div>
+    <p>Sin prisa, sin vidas y con pistas gratis.</p><p class="grande" id="e-num"></p><div class="barra"><i id="e-barra" style="background:var(--verde)"></i></div></div>`);
+  marcarEstudio();
+  repartir();
+}
+function marcarEstudio() {
+  const hechas = P.cuantas - P.cola.length;
+  $("#e-num").textContent = `${hechas} / ${P.cuantas}`;
+  $("#e-barra").style.width = hechas / P.cuantas * 100 + "%";
+}
+function siguienteEstudio() {
+  if (P.cola.length) { P.nueva(); marcarEstudio(); J.frase = "Siguiente. Tú puedes."; return repartir(); }
+  const { aciertos, fallos, titulo } = P;
+  confeti(); suena("ganar");
+  mostrar("finEstudio", `<div class="centro"><h2>${esc(titulo)}: ¡terminado!</h2><div class="flota">${sprite("pipa", 9)}</div>
+    <div class="panel resumen"><p><span class="gris">Aciertos</span><span class="verde">${aciertos}</span></p><p><span class="gris">Fallos</span><span class="rojo">${fallos}</span></p></div>
+    <div class="fila">${boton("fallos", "REPASAR FALLOS", "var(--morado)", datos.falladas.length ? "" : "disabled")}${boton("menu", "MENÚ")}</div></div>`);
+}
+function repasarFallos() {
+  const cola = todas().filter(q => datos.falladas.includes(claveDe(q)));
+  if (cola.length) estudiar(barajar(cola), 0, "Mis fallos");
+}
+
+/* ---------- anuncios a pantalla completa ---------- */
+let relojAnuncio = 0;
+function anunciar(titulo, texto, dibujo, color) {
+  const a = $("#anuncio");
+  a.innerHTML = `<div style="--c:${color}">${sprite(dibujo, 8)}<h2>${titulo}</h2><p>${texto}</p></div>`;
+  a.hidden = false; a.style.animation = "none"; void a.offsetWidth; a.style.animation = "";
+  clearTimeout(relojAnuncio);
+  relojAnuncio = setTimeout(() => a.hidden = true, datos.rapido ? 800 : 1500);
+}
+
+Object.assign(ACCIONES, {
+  menu: () => { cerrar(); menu(); }, pausa, cerrar, ajustes, traza: verTraza, continuar, fallos: () => { cerrar(); repasarFallos(); },
+  estudiar: () => mesas(true), estudiarMesa: e => { const n = +e.dataset.n; estudiar(barajar([...MESAS[n].preguntas]), n, MESAS[n].nombre); },
+  saltar: () => { if (J.estado !== "elegir") return; if (P.cola.length) { P.nueva(); marcarEstudio(); repartir(); } else siguienteEstudio(); },
+  pasoAntes: () => { clearInterval(reproductor); irPaso(traza.i - 1); }, pasoSiguiente: () => { clearInterval(reproductor); irPaso(traza.i + 1); }, pasoAuto: autoPaso,
+  alternar: e => { datos[e.dataset.k] = !datos[e.dataset.k]; guardar(); aplicarAjustes(); ajustes(); },
+  apuntesModal: () => abrir(`<h3>${MESAS[P.mesa].nombre}</h3><div class="hoja-modal">${APUNTES[P.mesa].map(([t, c]) => `<h4>${esc(t)}</h4><pre>${c.split("\n").map(colorear).join("\n")}</pre>`).join("")}</div>${boton("cerrar", "VOLVER", "var(--rojo)")}`, "ancha"),
+});
+
+/* primera visita: tres frases y a jugar */
+function bienvenida() {
+  if (datos.tutorial) return;
+  datos.tutorial = true; guardar();
+  abrir(`<div class="flota">${sprite("pipa", 6)}</div><h2>¡Hola! Soy Pipa</h2>
+    <p>1. Lee el código de la pantalla.<br>2. Toca las cartas en orden.<br>3. Pulsa el botón azul.</p>
+    <p class="gris">Si fallas, te enseño paso a paso lo que hace Python.</p>${boton("cerrar", "¡VAMOS!", "var(--verde)")}`);
+}
+document.addEventListener("pointerdown", ev => {
+  if (!ev.target.closest("button")) return;
+  const r = { x: ev.clientX, y: ev.clientY };
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; particulas.push({ x: r.x, y: r.y, vx: Math.cos(a) * 130, vy: Math.sin(a) * 130 - 40, vida: .35, total: .35, color: "#fff2c0", t: 6 * K }); }
+});
 addEventListener("resize", ajustar);
-ajustar(); menu(); requestAnimationFrame(cuadro);
+ajustar(); aplicarAjustes(); menu(); bienvenida(); requestAnimationFrame(cuadro);
 </script>
 </body>
 </html>

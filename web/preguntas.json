@@ -290,6 +290,41 @@
     "salida": "",
     "explica": "float: números con parte decimal.",
     "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "a = 10\nb = a\na = 20\nprint(b)",
+    "solucion": [
+     "10"
+    ],
+    "trampas": [
+     "20",
+     "a",
+     "Error"
+    ],
+    "salida": "10",
+    "explica": "b guardó el valor que tenía a en ese momento.",
+    "entradas": []
+   },
+   {
+    "tipo": "completa",
+    "enunciado": "Muestra el doble del número escrito.",
+    "codigo": "n = ___(input())\nprint(n ___ 2)",
+    "solucion": [
+     "int",
+     "*"
+    ],
+    "trampas": [
+     "str",
+     "+",
+     "len"
+    ],
+    "salida": "14",
+    "explica": "Sin int() tendrías un texto.",
+    "entradas": [
+     "7"
+    ]
    }
   ]
  },
@@ -495,6 +530,38 @@
     ],
     "salida": "otro",
     "explica": "El guion bajo _ captura lo que no coincide.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "edad = 16\nif edad >= 18:\n    print(\"Puede\")\nprint(\"Fin\")",
+    "solucion": [
+     "Fin"
+    ],
+    "trampas": [
+     "Puede Fin",
+     "Puede",
+     "Nada"
+    ],
+    "salida": "Fin",
+    "explica": "El print sin sangría se ejecuta siempre.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "n = 12\nif n > 5 and n < 10:\n    print(\"dentro\")\nelse:\n    print(\"fuera\")",
+    "solucion": [
+     "fuera"
+    ],
+    "trampas": [
+     "dentro",
+     "dentro fuera",
+     "Nada"
+    ],
+    "salida": "fuera",
+    "explica": "and pide que ambas sean verdaderas y 12 < 10 es falso.",
     "entradas": []
    }
   ]
@@ -704,6 +771,42 @@
     "salida": "6",
     "explica": "Suma 4 y luego 2. Con n = 0 sale del bucle.",
     "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "i = 5\nwhile i > 0:\n    print(i)\n    i = i - 2",
+    "solucion": [
+     "5 3 1"
+    ],
+    "trampas": [
+     "5 4 3 2 1",
+     "5 3 1 -1",
+     "Infinito"
+    ],
+    "salida": "5 3 1",
+    "explica": "Baja de 2 en 2 y para cuando i deja de ser mayor que 0.",
+    "entradas": []
+   },
+   {
+    "tipo": "completa",
+    "enunciado": "Pide números hasta que escriban 0.",
+    "codigo": "n = int(input())\n___ n != 0:\n    print(n)\n    n = int(input())",
+    "solucion": [
+     "while"
+    ],
+    "trampas": [
+     "if",
+     "for",
+     "match"
+    ],
+    "salida": "3 8",
+    "explica": "while repite; if solo lo haría una vez.",
+    "entradas": [
+     "3",
+     "8",
+     "0"
+    ]
    }
   ]
  },
@@ -901,6 +1004,38 @@
     ],
     "salida": "S M R",
     "explica": "for también recorre un texto, carácter a carácter.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
+    "solucion": [
+     "6"
+    ],
+    "trampas": [
+     "10",
+     "3",
+     "1 3 6"
+    ],
+    "salida": "6",
+    "explica": "Suma 1 + 2 + 3 y muestra al final.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "m = [[5, 6], [7, 8]]\nfor fila in m:\n    print(fila[1])",
+    "solucion": [
+     "6 8"
+    ],
+    "trampas": [
+     "5 7",
+     "7 8",
+     "6"
+    ],
+    "salida": "6 8",
+    "explica": "De cada fila se coge la columna 1.",
     "entradas": []
    }
   ]
@@ -1127,6 +1262,54 @@
     "salida": "1.0",
     "explica": "math.cos() es una razón trigonométrica del módulo math.",
     "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "print(abs(3 - 8) + max(1, 4))",
+    "solucion": [
+     "9"
+    ],
+    "trampas": [
+     "-1",
+     "1",
+     "8"
+    ],
+    "salida": "9",
+    "explica": "abs(-5) es 5 y max(1, 4) es 4.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "print(round(7.5), round(2.4))",
+    "solucion": [
+     "8 2"
+    ],
+    "trampas": [
+     "7 2",
+     "8 3",
+     "7.5 2.4"
+    ],
+    "salida": "8 2",
+    "explica": "round() sin decimales da un entero.",
+    "entradas": []
+   },
+   {
+    "tipo": "completa",
+    "enunciado": "La nota más baja.",
+    "codigo": "print(___(7, 3, 9))",
+    "solucion": [
+     "min"
+    ],
+    "trampas": [
+     "max",
+     "abs",
+     "len"
+    ],
+    "salida": "3",
+    "explica": "min() devuelve el menor.",
+    "entradas": []
    }
   ]
  },
@@ -1304,6 +1487,54 @@
     ],
     "salida": "bonono",
     "explica": ".replace() cambia TODAS las apariciones.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "t = \"  Hola  \"\nprint(len(t.strip()))",
+    "solucion": [
+     "4"
+    ],
+    "trampas": [
+     "8",
+     "6",
+     "2"
+    ],
+    "salida": "4",
+    "explica": "strip() quita los espacios antes de contar.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "f = \"uno dos tres\"\nprint(len(f.split()))",
+    "solucion": [
+     "3"
+    ],
+    "trampas": [
+     "12",
+     "2",
+     "1"
+    ],
+    "salida": "3",
+    "explica": "split() da 3 palabras.",
+    "entradas": []
+   },
+   {
+    "tipo": "completa",
+    "enunciado": "Escribe en minúsculas.",
+    "codigo": "print(\"PYTHON\".___())",
+    "solucion": [
+     "lower"
+    ],
+    "trampas": [
+     "upper",
+     "strip",
+     "split"
+    ],
+    "salida": "python",
+    "explica": ".lower() pasa todo a minúsculas.",
     "entradas": []
    }
   ]
@@ -1491,6 +1722,55 @@
     ],
     "salida": "",
     "explica": "Así puedes guardar el resultado y operar con él.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "def cuadrado(n):\n    return n * n\n\na = cuadrado(3)\nprint(a + 1)",
+    "solucion": [
+     "10"
+    ],
+    "trampas": [
+     "9",
+     "7",
+     "16"
+    ],
+    "salida": "10",
+    "explica": "La función devuelve 9 y luego se suma 1.",
+    "entradas": []
+   },
+   {
+    "tipo": "imprime",
+    "enunciado": "¿Qué sale por pantalla?",
+    "codigo": "def saluda(nombre):\n    print(\"Hola\", nombre)\n\nsaluda(\"Ana\")\nsaluda(\"Leo\")",
+    "solucion": [
+     "Hola Ana Hola Leo"
+    ],
+    "trampas": [
+     "Hola Leo",
+     "Hola nombre",
+     "Hola Ana"
+    ],
+    "salida": "Hola Ana Hola Leo",
+    "explica": "Cada llamada usa su propio argumento.",
+    "entradas": []
+   },
+   {
+    "tipo": "completa",
+    "enunciado": "Devuelve el mayor de dos.",
+    "codigo": "def mayor(a, b):\n    ___ ___(a, b)\n\nprint(mayor(4, 9))",
+    "solucion": [
+     "return",
+     "max"
+    ],
+    "trampas": [
+     "print",
+     "min",
+     "def"
+    ],
+    "salida": "9",
+    "explica": "return devuelve y max() elige el mayor.",
     "entradas": []
    }
   ]
