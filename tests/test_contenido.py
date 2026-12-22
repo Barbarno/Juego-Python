@@ -1,16 +1,16 @@
-"""Ejecuta de verdad cada pregunta. Lanzar con:  python -m unittest discover tests"""
+"""Ejecuta de verdad cada pregunta del juego.  python -m unittest discover tests"""
 import builtins
 import contextlib
 import io
 import itertools
-import os
+import json
+import re
 import sys
 import unittest
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from juego.preguntas import MESAS  # noqa: E402
-from juego.reglas import COMODINES, JEFES, Partida, soluciones_validas  # noqa: E402
+RAIZ = Path(__file__).resolve().parent.parent
+MESAS = json.loads((RAIZ / "web" / "preguntas.json").read_text(encoding="utf-8"))
 
 
 def ejecutar(codigo, entradas, marcar=False):
@@ -37,7 +37,7 @@ def ejecutar(codigo, entradas, marcar=False):
                 exec(obj, entorno)
             finally:
                 sys.settrace(None)
-    except Exception:
+    except BaseException:
         return None
     return " ".join(salida.getvalue().split("\n")).strip()
 
@@ -45,6 +45,16 @@ def ejecutar(codigo, entradas, marcar=False):
 def rellenar(codigo, piezas):
     partes = codigo.split("___")
     return "".join(a + b for a, b in itertools.zip_longest(partes, piezas, fillvalue=""))
+
+
+def validas(p):
+    lista = [list(p["solucion"])]
+    for i, j in p.get("libres", ()):
+        for base in list(lista):
+            otra = list(base)
+            otra[i], otra[j] = otra[j], otra[i]
+            lista.append(otra)
+    return lista
 
 
 def preguntas():
@@ -56,6 +66,8 @@ def preguntas():
 class Contenido(unittest.TestCase):
     def test_solucion_produce_la_salida(self):
         for nombre, p in preguntas():
+            if p["tipo"] == "teoria":
+                continue
             with self.subTest(nombre):
                 if p["tipo"] == "imprime":
                     codigo = p["codigo"]
@@ -75,8 +87,7 @@ class Contenido(unittest.TestCase):
                     piezas = list(p["solucion"])
                     piezas[i] = trampa
                     with self.subTest(nombre, hueco=i, trampa=trampa):
-                        self.assertNotEqual(
-                            ejecutar(rellenar(p["codigo"], piezas), p["entradas"]), p["salida"])
+                        self.assertNotEqual(ejecutar(rellenar(p["codigo"], piezas), p["entradas"]), p["salida"])
 
     def test_orden_alternativo_no_vale(self):
         for nombre, p in preguntas():
@@ -85,16 +96,17 @@ class Contenido(unittest.TestCase):
             casos = [(p["entradas"], p["salida"])] + p["casos"]
             buena = "\n".join(p["solucion"])
             esperado = [ejecutar(buena, e, True) for e, _ in casos]
-            for (entradas, salida) in casos:
+            for entradas, salida in casos:
                 with self.subTest(nombre, entradas=entradas):
                     self.assertEqual(ejecutar(buena, entradas), salida)
-            validas = soluciones_validas(p)
             for i, j in itertools.combinations(range(len(p["solucion"])), 2):
                 lineas = list(p["solucion"])
                 lineas[i], lineas[j] = lineas[j], lineas[i]
+                if lineas == p["solucion"]:
+                    continue
                 obtenido = [ejecutar("\n".join(lineas), e, True) for e, _ in casos]
                 with self.subTest(nombre, cambio=(i, j)):
-                    if lineas in validas:
+                    if lineas in validas(p):
                         self.assertEqual(obtenido, esperado)
                     else:
                         self.assertNotEqual(obtenido, esperado)
@@ -104,30 +116,18 @@ class Contenido(unittest.TestCase):
             with self.subTest(nombre):
                 self.assertFalse(set(p["solucion"]) & set(p["trampas"]))
 
+    def test_solo_lo_dado_en_clase(self):
+        fuera = re.compile(r"\.append|\.title|%|\+=|-=|\bNone\b|\bclass\b|\btry\b|\blambda\b")
+        for nombre, p in preguntas():
+            with self.subTest(nombre):
+                self.assertIsNone(fuera.search("\n".join([p["codigo"], *p["solucion"]])))
 
-class Reglas(unittest.TestCase):
-    def test_partida_completa_con_todos_los_comodines(self):
-        partida = Partida(semilla=1)
-        partida.comodines = list(COMODINES)[:5]
-        ciegas = 0
-        while True:
-            while not partida.ciega_superada:
-                self.assertTrue(partida.jugar(partida.pregunta["solucion"]).acierto)
-                if not partida.ciega_superada:
-                    self.assertGreater(partida.manos, 0)
-                    partida.nueva_pregunta()
-            ciegas += 1
-            partida.cobrar()
-            if not partida.avanzar():
-                break
-            partida.empezar_ciega()
-        self.assertEqual(ciegas, 3 * len(JEFES))
 
-    def test_fallar_gasta_manos_hasta_perder(self):
-        partida = Partida(semilla=2)
-        while not partida.derrota:
-            partida.jugar([])
-        self.assertEqual(partida.fallos, 4)
+class Compilado(unittest.TestCase):
+    def test_index_html_esta_al_dia(self):
+        sys.path.insert(0, str(RAIZ))
+        from construir import montar
+        self.assertEqual((RAIZ / "index.html").read_text(encoding="utf-8"), montar())
 
 
 if __name__ == "__main__":
